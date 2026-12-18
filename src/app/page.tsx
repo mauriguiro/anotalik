@@ -1199,44 +1199,44 @@ export default function LinkNestApp() {
     
     // 1. Detección de red social / plataforma y estilos que resaltan dentro de la paleta
     let networkName = '';
-    let networkIcon = <Globe size={10} className="shrink-0 opacity-80" />;
+    let networkIcon = <Globe size={12} className="shrink-0 opacity-80" />;
     let networkBadgeStyle = 'bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 border-blue-200/80 dark:border-blue-800/60';
 
     if (lUrl.includes('tiktok.') || lUrl.includes('douyin.')) {
       networkName = 'TikTok';
-      networkIcon = <LucideIcons.Music size={10} className="shrink-0" />;
+      networkIcon = <LucideIcons.Music size={12} className="shrink-0" />;
       networkBadgeStyle = 'bg-zinc-100 dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 border-zinc-300 dark:border-zinc-700';
     } else if (lUrl.includes('youtube.') || lUrl.includes('youtu.be')) {
       networkName = 'YouTube';
-      networkIcon = <LucideIcons.Video size={10} className="shrink-0 text-red-500" />;
+      networkIcon = <LucideIcons.Video size={12} className="shrink-0 text-red-500" />;
       networkBadgeStyle = 'bg-red-50 dark:bg-red-950/40 text-red-600 dark:text-red-400 border-red-200/80 dark:border-red-800/60';
     } else if (lUrl.includes('instagram.')) {
       networkName = 'Instagram';
-      networkIcon = <LucideIcons.Camera size={10} className="shrink-0 text-pink-500" />;
+      networkIcon = <LucideIcons.Camera size={12} className="shrink-0 text-pink-500" />;
       networkBadgeStyle = 'bg-pink-50 dark:bg-pink-950/40 text-pink-600 dark:text-pink-400 border-pink-200/80 dark:border-pink-800/60';
     } else if (lUrl.includes('facebook.') || lUrl.includes('fb.') || lUrl.includes('fb.watch')) {
       networkName = 'Facebook';
-      networkIcon = <LucideIcons.Users size={10} className="shrink-0 text-blue-600" />;
+      networkIcon = <LucideIcons.Users size={12} className="shrink-0 text-blue-600" />;
       networkBadgeStyle = 'bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 border-blue-200/80 dark:border-blue-800/60';
     } else if (lUrl.includes('twitter.') || lUrl.includes('x.com')) {
       networkName = 'X (Twitter)';
-      networkIcon = <LucideIcons.MessageCircle size={10} className="shrink-0 text-gray-700 dark:text-gray-300" />;
+      networkIcon = <LucideIcons.MessageCircle size={12} className="shrink-0 text-gray-700 dark:text-gray-300" />;
       networkBadgeStyle = 'bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border-slate-300 dark:border-slate-700';
     } else if (lUrl.includes('linkedin.')) {
       networkName = 'LinkedIn';
-      networkIcon = <LucideIcons.Briefcase size={10} className="shrink-0 text-sky-600" />;
+      networkIcon = <LucideIcons.Briefcase size={12} className="shrink-0 text-sky-600" />;
       networkBadgeStyle = 'bg-sky-50 dark:bg-sky-950/40 text-sky-700 dark:text-sky-300 border-sky-200/80 dark:border-sky-800/60';
     } else if (lUrl.includes('github.')) {
       networkName = 'GitHub';
-      networkIcon = <LucideIcons.Code size={10} className="shrink-0 text-gray-800 dark:text-gray-200" />;
+      networkIcon = <LucideIcons.Code size={12} className="shrink-0 text-gray-800 dark:text-gray-200" />;
       networkBadgeStyle = 'bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-200 border-gray-300 dark:border-gray-700';
     } else if (lUrl.includes('twitch.')) {
       networkName = 'Twitch';
-      networkIcon = <LucideIcons.Tv size={10} className="shrink-0 text-purple-500" />;
+      networkIcon = <LucideIcons.Tv size={12} className="shrink-0 text-purple-500" />;
       networkBadgeStyle = 'bg-purple-50 dark:bg-purple-950/40 text-purple-600 dark:text-purple-400 border-purple-200/80 dark:border-purple-800/60';
     } else if (lUrl.includes('pinterest.')) {
       networkName = 'Pinterest';
-      networkIcon = <LucideIcons.Pin size={10} className="shrink-0 text-rose-500" />;
+      networkIcon = <LucideIcons.Pin size={12} className="shrink-0 text-rose-500" />;
       networkBadgeStyle = 'bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 border-rose-200/80 dark:border-rose-800/60';
     } else {
       try {
@@ -1299,34 +1299,34 @@ export default function LinkNestApp() {
     return (
       <div 
         key={link.id} 
-        className={`bg-white dark:bg-gray-800/90 rounded-xl border border-gray-200/80 dark:border-gray-700/80 px-3 py-2 sm:px-3.5 sm:py-2.5 hover:shadow-sm hover:border-blue-400/80 dark:hover:border-blue-500/60 transition-all duration-150 group flex flex-col justify-between relative backdrop-blur-xs ${
+        className={`bg-white dark:bg-gray-800/90 rounded-2xl border border-gray-200/80 dark:border-gray-700/80 px-4 py-3 sm:px-5 sm:py-3.5 hover:shadow-md hover:border-blue-400/80 dark:hover:border-blue-500/60 transition-all duration-150 group flex flex-col justify-between relative backdrop-blur-xs ${
           isDropdownOpen ? 'z-30' : 'z-0'
         }`}
       >
         {/* Indicador de categoría sutil superior */}
         {category && (
           <div 
-            className="absolute top-0 left-0 right-0 h-0.5 opacity-80 rounded-t-xl"
+            className="absolute top-0 left-0 right-0 h-1 opacity-80 rounded-t-2xl"
             style={{ backgroundColor: category.color }}
           />
         )}
 
-        <div className="flex items-center gap-2.5 sm:gap-3">
+        <div className="flex items-center gap-3 sm:gap-4">
           {/* Favicon / Miniatura compacta */}
-          <div className="w-10 h-10 sm:w-11 sm:h-11 bg-gray-100 dark:bg-gray-700/60 rounded-lg relative overflow-hidden shrink-0 flex items-center justify-center border border-gray-200/50 dark:border-gray-700/50 shadow-2xs">
+          <div className="w-12 h-12 sm:w-14 sm:h-14 bg-gray-100 dark:bg-gray-700/60 rounded-xl relative overflow-hidden shrink-0 flex items-center justify-center border border-gray-200/50 dark:border-gray-700/50 shadow-2xs">
             {/* Fallback de fondo */}
             <div className="absolute inset-0 flex items-center justify-center bg-gray-50 dark:bg-gray-800 z-0">
               {(() => {
                 const lUrl = link.url.toLowerCase();
-                if (lUrl.includes('youtube.') || lUrl.includes('youtu.be')) return <LucideIcons.Video size={16} className="text-red-500 opacity-70" />;
-                if (lUrl.includes('instagram.')) return <LucideIcons.Camera size={16} className="text-pink-500 opacity-70" />;
-                if (lUrl.includes('facebook.') || lUrl.includes('fb.')) return <LucideIcons.Users size={16} className="text-blue-600 opacity-70" />;
-                if (lUrl.includes('twitter.') || lUrl.includes('x.com')) return <LucideIcons.MessageCircle size={16} className="text-gray-600 dark:text-gray-300 opacity-70" />;
-                if (lUrl.includes('linkedin.')) return <LucideIcons.Briefcase size={16} className="text-blue-700 opacity-70" />;
-                if (lUrl.includes('github.')) return <LucideIcons.Code size={16} className="text-gray-800 dark:text-gray-200 opacity-70" />;
-                if (lUrl.includes('tiktok.')) return <LucideIcons.Music size={16} className="text-gray-900 dark:text-gray-100 opacity-70" />;
-                if (lUrl.includes('twitch.')) return <LucideIcons.Tv size={16} className="text-purple-500 opacity-70" />;
-                return <LucideIcons.Globe size={16} className="text-blue-500 opacity-60" />;
+                if (lUrl.includes('youtube.') || lUrl.includes('youtu.be')) return <LucideIcons.Video size={20} className="text-red-500 opacity-70" />;
+                if (lUrl.includes('instagram.')) return <LucideIcons.Camera size={20} className="text-pink-500 opacity-70" />;
+                if (lUrl.includes('facebook.') || lUrl.includes('fb.')) return <LucideIcons.Users size={20} className="text-blue-600 opacity-70" />;
+                if (lUrl.includes('twitter.') || lUrl.includes('x.com')) return <LucideIcons.MessageCircle size={20} className="text-gray-600 dark:text-gray-300 opacity-70" />;
+                if (lUrl.includes('linkedin.')) return <LucideIcons.Briefcase size={20} className="text-blue-700 opacity-70" />;
+                if (lUrl.includes('github.')) return <LucideIcons.Code size={20} className="text-gray-800 dark:text-gray-200 opacity-70" />;
+                if (lUrl.includes('tiktok.')) return <LucideIcons.Music size={20} className="text-gray-900 dark:text-gray-100 opacity-70" />;
+                if (lUrl.includes('twitch.')) return <LucideIcons.Tv size={20} className="text-purple-500 opacity-70" />;
+                return <LucideIcons.Globe size={20} className="text-blue-500 opacity-60" />;
               })()}
             </div>
 
@@ -1355,20 +1355,20 @@ export default function LinkNestApp() {
           {/* Información Principal del Enlace */}
           <div className="flex-1 min-w-0">
             {/* 1. Categoría */}
-            <div className="flex items-center gap-1.5 mb-0.5">
+            <div className="flex items-center gap-1.5 mb-1">
               {category && (
                 <span 
                   style={{ backgroundColor: `${category.color}15`, color: category.color }}
-                  className="inline-flex items-center gap-1 text-[9px] font-bold px-1.5 py-0.2 rounded truncate max-w-[120px]"
+                  className="inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-bold px-2 py-0.5 rounded-md truncate max-w-[160px]"
                 >
-                  <DynamicIcon name={category.iconName} size={10} />
+                  <DynamicIcon name={category.iconName} size={12} />
                   <span className="truncate">{category.name}</span>
                 </span>
               )}
             </div>
 
             {/* 2. Título (en la posición donde antes figuraba la red social, con su estilo y tamaño) */}
-            <h3 className="font-bold text-gray-900 dark:text-gray-100 text-xs sm:text-sm leading-snug line-clamp-1 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors" title={displayTitle}>
+            <h3 className="font-bold text-gray-900 dark:text-gray-100 text-[15px] sm:text-base leading-snug line-clamp-2 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors" title={displayTitle}>
               {displayTitle}
             </h3>
 
@@ -1377,21 +1377,21 @@ export default function LinkNestApp() {
               href={link.url} 
               target="_blank" 
               rel="noreferrer" 
-              className="inline-flex items-center gap-1 text-[11px] text-blue-600 dark:text-blue-400 hover:underline font-mono mt-0.5 max-w-full"
+              className="inline-flex items-center gap-1 text-xs sm:text-[13px] text-blue-600 dark:text-blue-400 hover:underline font-mono mt-1 max-w-full"
               title={link.url}
             >
               <span className="truncate">{link.url.replace(/^https?:\/\/(www\.)?/, '')}</span>
-              <ExternalLink size={10} className="shrink-0 opacity-70" />
+              <ExternalLink size={12} className="shrink-0 opacity-70" />
             </a>
 
             {/* 4. Red social de donde viene cada enlace (en la posición donde antes figuraba el título en gris, resaltada con la paleta de la app) */}
-            <div className="flex items-center flex-wrap gap-1.5 mt-1">
-              <span className={`inline-flex items-center gap-1 text-[9px] font-bold px-1.5 py-0.5 rounded border shadow-2xs ${networkBadgeStyle}`}>
+            <div className="flex items-center flex-wrap gap-1.5 mt-1.5">
+              <span className={`inline-flex items-center gap-1 text-[11px] sm:text-xs font-bold px-2 py-0.5 rounded-md border shadow-2xs ${networkBadgeStyle}`}>
                 {networkIcon}
                 <span>{networkName}</span>
               </span>
               {extraNote ? (
-                <span className="text-[11px] text-gray-500 dark:text-gray-400 line-clamp-1 leading-tight">
+                <span className="text-xs sm:text-sm text-gray-500 dark:text-gray-400 line-clamp-2 leading-snug">
                   {extraNote}
                 </span>
               ) : null}
@@ -1399,9 +1399,9 @@ export default function LinkNestApp() {
 
             {/* 5. Etiquetas / Tags */}
             {link.tags && link.tags.length > 0 && (
-              <div className="flex flex-wrap gap-1 mt-1">
+              <div className="flex flex-wrap gap-1.5 mt-1.5">
                 {link.tags.map((tag: string, i: number) => (
-                  <span key={i} className="inline-flex items-center px-1.5 py-0.2 rounded text-[9px] font-medium bg-gray-100 dark:bg-gray-700/60 text-gray-600 dark:text-gray-300">
+                  <span key={i} className="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] sm:text-xs font-medium bg-gray-100 dark:bg-gray-700/60 text-gray-600 dark:text-gray-300">
                     #{tag}
                   </span>
                 ))}
@@ -1410,12 +1410,12 @@ export default function LinkNestApp() {
           </div>
           
           {/* Columna de Acciones Delicadas */}
-          <div className="flex flex-col items-center gap-1 shrink-0">
+          <div className="flex flex-col items-center gap-1.5 shrink-0">
             {/* Favorito */}
             <button 
               type="button"
               onClick={(e) => toggleFavoriteLink(link, e)}
-              className={`p-1.5 rounded-lg transition-all ${
+              className={`p-2 rounded-lg transition-all ${
                 link.isFavorite 
                   ? 'text-amber-500 bg-amber-50 dark:bg-amber-900/30' 
                   : 'text-gray-300 dark:text-gray-600 hover:text-amber-500 hover:bg-gray-100 dark:hover:bg-gray-700'
@@ -1423,7 +1423,7 @@ export default function LinkNestApp() {
               title={link.isFavorite ? "Quitar de favoritos" : "Marcar favorito"}
             >
               <Star 
-                size={15} 
+                size={17} 
                 className={link.isFavorite ? "fill-amber-400 text-amber-500" : ""} 
               />
             </button>
@@ -1432,14 +1432,14 @@ export default function LinkNestApp() {
             <button 
               type="button"
               onClick={() => copyLinkToClipboard(link.url, link.id)}
-              className={`p-1.5 rounded-lg transition-all relative ${
+              className={`p-2 rounded-lg transition-all relative ${
                 isCopied 
                   ? 'text-emerald-600 bg-emerald-50 dark:bg-emerald-900/30' 
                   : 'text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700'
               }`}
               title={isCopied ? "¡Enlace copiado!" : "Copiar enlace"}
             >
-              {isCopied ? <Check size={15} className="text-emerald-500" /> : <Copy size={14} />}
+              {isCopied ? <Check size={17} className="text-emerald-500" /> : <Copy size={16} />}
             </button>
 
             {/* Menú de 3 puntos */}
@@ -1450,10 +1450,10 @@ export default function LinkNestApp() {
                   e.stopPropagation();
                   setActiveLinkDropdown(activeLinkDropdown === link.id ? null : link.id);
                 }}
-                className="p-1.5 rounded-lg text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors cursor-pointer"
+                className="p-2 rounded-lg text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors cursor-pointer"
                 title="Más opciones"
               >
-                <MoreVertical size={15} />
+                <MoreVertical size={17} />
               </button>
               
               {activeLinkDropdown === link.id && (
@@ -1465,43 +1465,43 @@ export default function LinkNestApp() {
                       setActiveLinkDropdown(null);
                     }} 
                   />
-                  <div className="absolute right-0 top-full mt-1 w-48 bg-white dark:bg-gray-800 rounded-xl shadow-2xl border border-gray-200 dark:border-gray-700 z-[60] py-1.5 overflow-hidden text-xs animate-in fade-in zoom-in-95 duration-100">
+                  <div className="absolute right-0 top-full mt-1 w-52 bg-white dark:bg-gray-800 rounded-xl shadow-2xl border border-gray-200 dark:border-gray-700 z-[60] py-1.5 overflow-hidden text-sm animate-in fade-in zoom-in-95 duration-100">
                     <button 
                       type="button"
-                      className="w-full text-left px-3.5 py-2 font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700/60 flex items-center gap-2.5 transition-colors cursor-pointer"
+                      className="w-full text-left px-3.5 py-2.5 font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700/60 flex items-center gap-2.5 transition-colors cursor-pointer"
                       onClick={(e) => { 
                         e.stopPropagation();
                         setActiveLinkDropdown(null); 
                         openRenameLinkModal(link); 
                       }}
                     >
-                      <Edit2 size={13} className="text-amber-500" /> 
+                      <Edit2 size={15} className="text-amber-500" /> 
                       <span>Renombrar</span>
                     </button>
 
                     <button 
                       type="button"
-                      className="w-full text-left px-3.5 py-2 font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700/60 flex items-center gap-2.5 transition-colors cursor-pointer"
+                      className="w-full text-left px-3.5 py-2.5 font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700/60 flex items-center gap-2.5 transition-colors cursor-pointer"
                       onClick={(e) => { 
                         e.stopPropagation();
                         setActiveLinkDropdown(null); 
                         openMoveLinkModal(link); 
                       }}
                     >
-                      <Folder size={13} className="text-indigo-500" /> 
+                      <Folder size={15} className="text-indigo-500" /> 
                       <span>Mover de categoría</span>
                     </button>
 
                     <button 
                       type="button"
-                      className="w-full text-left px-3.5 py-2 font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700/60 flex items-center gap-2.5 transition-colors cursor-pointer"
+                      className="w-full text-left px-3.5 py-2.5 font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700/60 flex items-center gap-2.5 transition-colors cursor-pointer"
                       onClick={(e) => { 
                         e.stopPropagation();
                         setActiveLinkDropdown(null); 
                         openEditLinkModal(link); 
                       }}
                     >
-                      <LucideIcons.SlidersHorizontal size={13} className="text-blue-500" /> 
+                      <LucideIcons.SlidersHorizontal size={15} className="text-blue-500" /> 
                       <span>Editar detalles</span>
                     </button>
 
@@ -1509,14 +1509,14 @@ export default function LinkNestApp() {
 
                     <button 
                       type="button"
-                      className="w-full text-left px-3.5 py-2 font-medium text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/20 flex items-center gap-2.5 transition-colors cursor-pointer"
+                      className="w-full text-left px-3.5 py-2.5 font-medium text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/20 flex items-center gap-2.5 transition-colors cursor-pointer"
                       onClick={(e) => { 
                         e.stopPropagation();
                         setActiveLinkDropdown(null); 
                         deleteLink(link.id); 
                       }}
                     >
-                      <Trash2 size={13} /> 
+                      <Trash2 size={15} /> 
                       <span>Eliminar</span>
                     </button>
                   </div>
@@ -1592,11 +1592,11 @@ export default function LinkNestApp() {
                     <DynamicIcon name={cat.iconName} size={13} />
                   </div>
                   <div className="flex items-center gap-1.5 min-w-0 flex-1">
-                    <span className="text-xs font-semibold text-gray-800 dark:text-gray-200 truncate group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+                    <span className="text-sm font-semibold text-gray-800 dark:text-gray-200 truncate group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
                       {cat.name}
                     </span>
                     {subCats.length > 0 && (
-                      <span className="text-[10px] px-1 py-0.2 rounded-full bg-gray-100 dark:bg-gray-800 text-gray-400 dark:text-gray-500 font-medium shrink-0">
+                      <span className="text-[11px] px-1.5 py-0.2 rounded-full bg-gray-100 dark:bg-gray-800 text-gray-500 dark:text-gray-400 font-medium shrink-0">
                         {subCats.length}
                       </span>
                     )}
@@ -1703,9 +1703,9 @@ export default function LinkNestApp() {
                           className="flex items-center gap-2 flex-1 min-w-0 text-left"
                         >
                           <div style={{ color: sub.color }} className="shrink-0">
-                            <DynamicIcon name={sub.iconName} size={12} />
+                            <DynamicIcon name={sub.iconName} size={14} />
                           </div>
-                          <span className="text-xs truncate">{sub.name}</span>
+                          <span className="text-[13px] truncate">{sub.name}</span>
                         </button>
 
                         <div className="relative">
@@ -2037,8 +2037,8 @@ export default function LinkNestApp() {
       {/* Sidebar */}
       <aside className={`fixed inset-y-0 left-0 z-50 w-72 bg-white dark:bg-gray-900 border-r border-gray-200 dark:border-gray-800 flex flex-col transform transition-transform duration-300 ease-in-out md:relative md:translate-x-0 ${isSidebarOpen ? 'translate-x-0' : '-translate-x-full'}`}>
         <div className="p-4 border-b border-gray-200 dark:border-gray-800 flex justify-between items-center bg-white dark:bg-gray-900">
-          <h1 className="text-xl font-bold text-gray-800 dark:text-white flex items-center gap-2">
-            <Folder className="text-blue-500" />
+          <h1 className="text-2xl font-bold text-gray-800 dark:text-white flex items-center gap-2">
+            <Folder className="text-blue-500" size={22} />
             AnotaLink
           </h1>
           <button 
@@ -2050,28 +2050,28 @@ export default function LinkNestApp() {
         </div>
         
         {/* Sidebar Body with 4 Main Options */}
-        <div className="p-3 flex-1 overflow-y-auto space-y-2">
+        <div className="p-3 flex-1 overflow-y-auto space-y-2.5">
           
           {/* 1. OPCIÓN: CATEGORÍAS */}
           <div className="rounded-2xl border border-gray-200/80 dark:border-gray-800 bg-gray-50/50 dark:bg-gray-800/30 overflow-hidden transition-all">
             <button
               type="button"
               onClick={() => setIsSidebarCatOpen(prev => !prev)}
-              className="w-full flex items-center justify-between p-3 text-left font-bold text-sm text-gray-800 dark:text-gray-100 hover:bg-gray-100/70 dark:hover:bg-gray-800/80 transition-colors"
+              className="w-full flex items-center justify-between p-3.5 text-left font-bold text-[15px] text-gray-800 dark:text-gray-100 hover:bg-gray-100/70 dark:hover:bg-gray-800/80 transition-colors"
             >
               <div className="flex items-center gap-2.5">
                 <div className="p-2 bg-blue-100 text-blue-600 dark:bg-blue-900/40 dark:text-blue-300 rounded-xl">
-                  <Folder size={17} />
+                  <Folder size={18} />
                 </div>
                 <div>
                   <span>Categorías</span>
-                  <p className="text-[10px] font-normal text-gray-500 dark:text-gray-400">
+                  <p className="text-xs font-normal text-gray-500 dark:text-gray-400">
                     {categories.filter(c => c.parentId === null).length} principales
                   </p>
                 </div>
               </div>
               <div className="flex items-center gap-1.5 text-gray-400">
-                {isSidebarCatOpen ? <ChevronDown size={17} /> : <ChevronRight size={17} />}
+                {isSidebarCatOpen ? <ChevronDown size={18} /> : <ChevronRight size={18} />}
               </div>
             </button>
 
@@ -2080,15 +2080,15 @@ export default function LinkNestApp() {
               <div className="p-2 pt-0 border-t border-gray-100 dark:border-gray-800 bg-white dark:bg-gray-900/40">
                 {/* Botón rápido para agregar categoría raíz */}
                 <div className="flex items-center justify-between py-2 px-1 mb-1 border-b border-gray-100 dark:border-gray-800/80">
-                  <span className="text-[11px] font-semibold text-gray-400 uppercase tracking-wider">
+                  <span className="text-xs font-semibold text-gray-400 uppercase tracking-wider">
                     Estructura
                   </span>
                   <button
                     type="button"
                     onClick={() => openAddCategoryModal(null)}
-                    className="inline-flex items-center gap-1 text-[11px] font-semibold text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 transition-colors"
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 transition-colors"
                   >
-                    <Plus size={13} /> Nueva categoría
+                    <Plus size={14} /> Nueva categoría
                   </button>
                 </div>
 
@@ -2106,7 +2106,7 @@ export default function LinkNestApp() {
               setSelectedSubCategory(null);
               setIsSidebarOpen(false);
             }}
-            className={`w-full flex items-center justify-between p-3 rounded-2xl border text-left font-bold text-sm transition-all ${
+            className={`w-full flex items-center justify-between p-3.5 rounded-2xl border text-left font-bold text-[15px] transition-all ${
               mainTab === 'report'
                 ? 'border-emerald-300 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/30 text-emerald-800 dark:text-emerald-300 shadow-xs'
                 : 'border-gray-200/80 dark:border-gray-800 bg-white dark:bg-gray-800/40 text-gray-700 dark:text-gray-200 hover:border-emerald-200 dark:hover:border-emerald-900/50 hover:bg-emerald-50/40 dark:hover:bg-emerald-950/20'
@@ -2118,16 +2118,16 @@ export default function LinkNestApp() {
                   ? 'bg-emerald-600 text-white'
                   : 'bg-emerald-100 text-emerald-600 dark:bg-emerald-900/40 dark:text-emerald-300'
               }`}>
-                <FileSpreadsheet size={17} />
+                <FileSpreadsheet size={18} />
               </div>
               <div>
                 <span>Reporte</span>
-                <p className="text-[10px] font-normal text-gray-500 dark:text-gray-400">
+                <p className="text-xs font-normal text-gray-500 dark:text-gray-400">
                   Planilla & exportar enlaces
                 </p>
               </div>
             </div>
-            <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300">
+            <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300">
               {links.length}
             </span>
           </button>
@@ -2136,7 +2136,7 @@ export default function LinkNestApp() {
           <button
             type="button"
             onClick={() => setIsUserModalOpen(true)}
-            className="w-full flex items-center justify-between p-3 rounded-2xl border border-gray-200/80 dark:border-gray-800 bg-white dark:bg-gray-800/40 text-gray-700 dark:text-gray-200 hover:border-blue-200 dark:hover:border-blue-900/50 hover:bg-blue-50/40 dark:hover:bg-blue-950/20 text-left font-bold text-sm transition-all group"
+            className="w-full flex items-center justify-between p-3.5 rounded-2xl border border-gray-200/80 dark:border-gray-800 bg-white dark:bg-gray-800/40 text-gray-700 dark:text-gray-200 hover:border-blue-200 dark:hover:border-blue-900/50 hover:bg-blue-50/40 dark:hover:bg-blue-950/20 text-left font-bold text-[15px] transition-all group"
           >
             <div className="flex items-center gap-2.5 min-w-0">
               {userPhoto ? (
@@ -2147,18 +2147,18 @@ export default function LinkNestApp() {
                 />
               ) : (
                 <div className="p-2 rounded-xl bg-purple-100 text-purple-600 dark:bg-purple-900/40 dark:text-purple-300 flex-shrink-0">
-                  <UserIcon size={17} />
+                  <UserIcon size={18} />
                 </div>
               )}
               <div className="flex flex-col min-w-0">
                 <span className="truncate">{userName || 'Usuario'}</span>
-                <p className="text-[10px] font-normal text-gray-500 dark:text-gray-400 truncate">
+                <p className="text-xs font-normal text-gray-500 dark:text-gray-400 truncate">
                   {userEmail || user?.email || 'Ver y editar perfil'}
                 </p>
               </div>
             </div>
             <div className="p-1 text-gray-400 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
-              <LucideIcons.Settings size={15} />
+              <LucideIcons.Settings size={16} />
             </div>
           </button>
 
@@ -2166,15 +2166,15 @@ export default function LinkNestApp() {
           <button
             type="button"
             onClick={() => setIsLogoutModalOpen(true)}
-            className="w-full flex items-center justify-between p-3 rounded-2xl border border-red-100 dark:border-red-900/40 bg-red-50/30 dark:bg-red-950/10 text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/20 hover:border-red-200 text-left font-bold text-sm transition-all group"
+            className="w-full flex items-center justify-between p-3.5 rounded-2xl border border-red-100 dark:border-red-900/40 bg-red-50/30 dark:bg-red-950/10 text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/20 hover:border-red-200 text-left font-bold text-[15px] transition-all group"
           >
             <div className="flex items-center gap-2.5">
               <div className="p-2 rounded-xl bg-red-100 text-red-600 dark:bg-red-900/40 dark:text-red-300">
-                <LogOut size={17} />
+                <LogOut size={18} />
               </div>
               <div>
                 <span>Salir</span>
-                <p className="text-[10px] font-normal text-red-400 dark:text-red-400/80">
+                <p className="text-xs font-normal text-red-400 dark:text-red-400/80">
                   Cerrar sesión actual
                 </p>
               </div>
@@ -2205,10 +2205,10 @@ export default function LinkNestApp() {
 
             {/* Logo y Nombre de la App */}
             <div className="flex items-center gap-2.5 flex-1">
-              <div className="w-8 h-8 rounded-xl bg-blue-500/15 dark:bg-blue-500/25 text-blue-600 dark:text-blue-400 flex items-center justify-center shadow-2xs">
-                <Folder size={18} className="fill-blue-500/20" />
+              <div className="w-9 h-9 rounded-xl bg-blue-500/15 dark:bg-blue-500/25 text-blue-600 dark:text-blue-400 flex items-center justify-center shadow-2xs">
+                <Folder size={20} className="fill-blue-500/20" />
               </div>
-              <h1 className="text-base sm:text-lg font-bold tracking-tight text-gray-900 dark:text-white flex items-center gap-1.5">
+              <h1 className="text-lg sm:text-xl font-bold tracking-tight text-gray-900 dark:text-white flex items-center gap-1.5">
                 <span>AnotaLink</span>
               </h1>
             </div>
@@ -2238,17 +2238,17 @@ export default function LinkNestApp() {
           
           {/* Add New Link Bar (Solo visible en pantalla principal / inicio, no en subcategorías) */}
           {activeCategory === null && (
-            <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-200/90 dark:border-gray-700/80 p-3 sm:p-4 mb-6 transition-all">
-            <div className="flex flex-row items-center gap-2 sm:gap-3">
+            <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-200/90 dark:border-gray-700/80 p-3.5 sm:p-4 mb-6 transition-all">
+            <div className="flex flex-row items-center gap-2.5 sm:gap-3">
               <div className="flex-1 min-w-0 relative">
-                <LinkIcon className={`absolute left-3.5 top-1/2 -translate-y-1/2 transition-colors ${newLinkUrl.trim() ? 'text-blue-600 dark:text-blue-400' : 'text-gray-400 dark:text-gray-500'}`} size={18} />
+                <LinkIcon className={`absolute left-3.5 top-1/2 -translate-y-1/2 transition-colors ${newLinkUrl.trim() ? 'text-blue-600 dark:text-blue-400' : 'text-gray-400 dark:text-gray-500'}`} size={19} />
                 <input 
                   type="text" 
                   value={newLinkUrl}
                   onChange={(e) => setNewLinkUrl(e.target.value)}
                   onKeyDown={(e) => e.key === 'Enter' && saveNewLink()}
                   placeholder="Pega un enlace aquí para guardarlo rápidamente (ej. https://...)..." 
-                  className={`w-full pl-10 ${newLinkUrl ? 'pr-9' : 'pr-3'} py-2.5 sm:py-3 bg-gray-50 dark:bg-gray-900/70 border border-gray-200 dark:border-gray-700/80 rounded-xl text-xs sm:text-sm text-gray-900 dark:text-white font-medium placeholder-gray-400 dark:placeholder-gray-500 focus:border-blue-500 dark:focus:border-blue-400 focus:bg-white dark:focus:bg-gray-900 focus:ring-2 focus:ring-blue-100 dark:focus:ring-blue-900/30 outline-none transition-all`}
+                  className={`w-full pl-11 ${newLinkUrl ? 'pr-9' : 'pr-3.5'} py-3 sm:py-3.5 bg-gray-50 dark:bg-gray-900/70 border border-gray-200 dark:border-gray-700/80 rounded-xl text-sm sm:text-base text-gray-900 dark:text-white font-medium placeholder-gray-400 dark:placeholder-gray-500 focus:border-blue-500 dark:focus:border-blue-400 focus:bg-white dark:focus:bg-gray-900 focus:ring-2 focus:ring-blue-100 dark:focus:ring-blue-900/30 outline-none transition-all`}
                 />
                 {newLinkUrl && (
                   <button
@@ -2257,7 +2257,7 @@ export default function LinkNestApp() {
                     className="absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 p-1 rounded-full transition-colors"
                     title="Limpiar enlace"
                   >
-                    <X size={15} />
+                    <X size={16} />
                   </button>
                 )}
               </div>
@@ -2265,13 +2265,13 @@ export default function LinkNestApp() {
                 type="button"
                 disabled={!newLinkUrl.trim()}
                 onClick={saveNewLink}
-                className={`px-3.5 sm:px-6 py-2.5 sm:py-3 rounded-xl font-bold text-xs sm:text-sm transition-all flex items-center justify-center gap-1.5 sm:gap-2 shadow-sm shrink-0 whitespace-nowrap ${
+                className={`px-4 sm:px-6 py-3 sm:py-3.5 rounded-xl font-bold text-sm sm:text-base transition-all flex items-center justify-center gap-1.5 sm:gap-2 shadow-sm shrink-0 whitespace-nowrap ${
                   newLinkUrl.trim()
                     ? 'bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white cursor-pointer hover:shadow-md active:scale-[0.98]'
                     : 'bg-gray-100 dark:bg-gray-700/60 text-gray-400 dark:text-gray-500 border border-gray-200 dark:border-gray-700 cursor-not-allowed opacity-70'
                 }`}
               >
-                <Plus size={16} strokeWidth={2.5} />
+                <Plus size={18} strokeWidth={2.5} />
                 <span>Guardar Enlace</span>
               </button>
             </div>
@@ -2282,14 +2282,14 @@ export default function LinkNestApp() {
           <div className="mb-5">
             <div className="relative w-full group">
               <div className="absolute left-3.5 top-1/2 -translate-y-1/2 flex items-center justify-center pointer-events-none text-amber-500/80 transition-colors group-focus-within:text-amber-500">
-                <Search size={16} strokeWidth={2} />
+                <Search size={18} strokeWidth={2} />
               </div>
               <input 
                 type="text" 
                 value={searchQuery}
                 onChange={e => setSearchQuery(e.target.value)}
                 placeholder="Buscar enlaces, etiquetas o categorías..." 
-                className="w-full pl-10 pr-9 py-2.5 bg-amber-50/20 dark:bg-gray-800/80 border border-amber-300/60 dark:border-amber-500/40 rounded-xl text-xs sm:text-sm font-medium text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 focus:border-amber-400 dark:focus:border-amber-400 focus:bg-white dark:focus:bg-gray-900 focus:ring-2 focus:ring-amber-400/15 outline-none transition-all shadow-2xs"
+                className="w-full pl-11 pr-9 py-3 bg-amber-50/20 dark:bg-gray-800/80 border border-amber-300/60 dark:border-amber-500/40 rounded-xl text-sm sm:text-base font-medium text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 focus:border-amber-400 dark:focus:border-amber-400 focus:bg-white dark:focus:bg-gray-900 focus:ring-2 focus:ring-amber-400/15 outline-none transition-all shadow-2xs"
               />
               {searchQuery && (
                 <button
@@ -2298,7 +2298,7 @@ export default function LinkNestApp() {
                   className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 p-0.5 rounded-full"
                   title="Limpiar búsqueda"
                 >
-                  <X size={14} />
+                  <X size={16} />
                 </button>
               )}
             </div>
@@ -2309,20 +2309,20 @@ export default function LinkNestApp() {
             <div>
               <div className="flex items-center justify-between mb-4">
                 <div>
-                  <h2 className="text-base font-bold text-gray-800 dark:text-gray-100 flex items-center gap-2">
-                    <Search size={18} className="text-amber-500" />
+                  <h2 className="text-lg sm:text-xl font-bold text-gray-800 dark:text-gray-100 flex items-center gap-2">
+                    <Search size={20} className="text-amber-500" />
                     Resultados para: <span className="text-amber-600 dark:text-amber-400">"{searchQuery}"</span>
                   </h2>
-                  <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
+                  <p className="text-sm text-gray-500 dark:text-gray-400 mt-0.5">
                     Se encontraron {filteredLinks.length} enlace(s)
                   </p>
                 </div>
                 <button
                   type="button"
                   onClick={() => setSearchQuery('')}
-                  className="px-3 py-1.5 text-xs text-gray-600 dark:text-gray-300 hover:text-red-600 bg-gray-100 dark:bg-gray-800 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-xl transition-colors flex items-center gap-1 cursor-pointer"
+                  className="px-3.5 py-2 text-sm text-gray-600 dark:text-gray-300 hover:text-red-600 bg-gray-100 dark:bg-gray-800 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-xl transition-colors flex items-center gap-1.5 cursor-pointer"
                 >
-                  <X size={14} /> Limpiar búsqueda
+                  <X size={16} /> Limpiar búsqueda
                 </button>
               </div>
 
@@ -2333,7 +2333,7 @@ export default function LinkNestApp() {
                 if (matchedCats.length === 0) return null;
                 return (
                   <div className="mb-6 p-4 bg-amber-50/30 dark:bg-amber-900/10 border border-amber-200/50 dark:border-amber-800/30 rounded-2xl">
-                    <h3 className="text-xs font-semibold text-amber-600 dark:text-amber-400 uppercase tracking-wider mb-2">
+                    <h3 className="text-sm font-semibold text-amber-600 dark:text-amber-400 uppercase tracking-wider mb-2.5">
                       Categorías coincidentes ({matchedCats.length})
                     </h3>
                     <div className="flex flex-wrap gap-2">
@@ -2351,13 +2351,13 @@ export default function LinkNestApp() {
                             }
                             setSearchQuery(''); 
                           }}
-                          className="flex items-center gap-2 px-3 py-1.5 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl text-xs font-medium text-gray-700 dark:text-gray-200 hover:border-amber-500 transition-colors shadow-2xs cursor-pointer"
+                          className="flex items-center gap-2 px-3.5 py-2 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl text-sm font-medium text-gray-700 dark:text-gray-200 hover:border-amber-500 transition-colors shadow-2xs cursor-pointer"
                         >
                           <div style={{ color: cat.color }}>
-                            <DynamicIcon name={cat.iconName} size={14} />
+                            <DynamicIcon name={cat.iconName} size={16} />
                           </div>
                           <span>{cat.name}</span>
-                          <span className="text-[10px] text-gray-400">({links.filter(l => l.categoryId === cat.id).length})</span>
+                          <span className="text-xs text-gray-400">({links.filter(l => l.categoryId === cat.id).length})</span>
                         </button>
                       ))}
                     </div>
@@ -2387,8 +2387,8 @@ export default function LinkNestApp() {
           ) : (
             <div>
               {/* Pestañas de la Pantalla Principal */}
-              <div className="flex items-center justify-between gap-3 mb-5 pb-2.5 border-b border-gray-200/80 dark:border-gray-800">
-                <div className="flex items-center gap-1.5">
+              <div className="flex items-center justify-between gap-3 mb-5 pb-3 border-b border-gray-200/80 dark:border-gray-800">
+                <div className="flex items-center gap-2">
                   <button
                     type="button"
                     onClick={() => {
@@ -2396,15 +2396,15 @@ export default function LinkNestApp() {
                       setActiveCategory(null);
                       setSelectedSubCategory(null);
                     }}
-                    className={`flex items-center gap-2 px-3.5 py-1.5 rounded-xl font-semibold text-xs transition-all cursor-pointer ${
+                    className={`flex items-center gap-2 px-4 py-2 rounded-xl font-semibold text-sm transition-all cursor-pointer ${
                       mainTab === 'categories' && activeCategory === null
                         ? 'bg-blue-600 text-white shadow-xs'
                         : 'bg-white dark:bg-gray-800 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-750 border border-gray-200/80 dark:border-gray-700/80'
                     }`}
                   >
-                    <Folder size={14} />
+                    <Folder size={16} />
                     <span>Categorías</span>
-                    <span className={`text-[10px] px-1.5 py-0.2 rounded-full font-bold ${
+                    <span className={`text-xs px-2 py-0.5 rounded-full font-bold ${
                       mainTab === 'categories' && activeCategory === null
                         ? 'bg-blue-700 text-white' 
                         : 'bg-gray-100 dark:bg-gray-700 text-gray-500 dark:text-gray-400'
@@ -2420,15 +2420,15 @@ export default function LinkNestApp() {
                       setActiveCategory(null);
                       setSelectedSubCategory(null);
                     }}
-                    className={`flex items-center gap-2 px-3.5 py-1.5 rounded-xl font-semibold text-xs transition-all cursor-pointer ${
+                    className={`flex items-center gap-2 px-4 py-2 rounded-xl font-semibold text-sm transition-all cursor-pointer ${
                       mainTab === 'favorites'
                         ? 'bg-amber-500 text-white shadow-xs'
                         : 'bg-white dark:bg-gray-800 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-750 border border-gray-200/80 dark:border-gray-700/80'
                     }`}
                   >
-                    <Star size={14} className={mainTab === 'favorites' ? 'fill-white text-white' : 'fill-amber-400 text-amber-500'} />
+                    <Star size={16} className={mainTab === 'favorites' ? 'fill-white text-white' : 'fill-amber-400 text-amber-500'} />
                     <span>Favoritos</span>
-                    <span className={`text-[10px] px-1.5 py-0.2 rounded-full font-bold ${
+                    <span className={`text-xs px-2 py-0.5 rounded-full font-bold ${
                       mainTab === 'favorites' 
                         ? 'bg-amber-600 text-white' 
                         : 'bg-gray-100 dark:bg-gray-700 text-gray-500 dark:text-gray-400'
@@ -2451,10 +2451,10 @@ export default function LinkNestApp() {
                           <FileSpreadsheet size={20} />
                         </div>
                         <div className="min-w-0">
-                          <h2 className="text-base sm:text-lg font-bold text-gray-900 dark:text-gray-100 truncate">
+                          <h2 className="text-lg sm:text-xl font-bold text-gray-900 dark:text-gray-100 truncate">
                             Reporte General de Enlaces
                           </h2>
-                          <p className="text-[11px] text-gray-500 dark:text-gray-400 truncate">
+                          <p className="text-xs sm:text-sm text-gray-500 dark:text-gray-400 truncate">
                             Total {categories.length} categorías • {links.length} enlaces • {links.filter(l => l.isFavorite).length} favoritos
                           </p>
                         </div>
@@ -2823,11 +2823,11 @@ export default function LinkNestApp() {
                 <div>
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5 pb-4 border-b border-gray-200 dark:border-gray-800">
                     <div>
-                      <h2 className="text-lg font-bold text-gray-900 dark:text-gray-100 flex items-center gap-2">
-                        <Star className="text-amber-500 fill-amber-400" size={22} />
+                      <h2 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-gray-100 flex items-center gap-2">
+                        <Star className="text-amber-500 fill-amber-400" size={24} />
                         Mis Enlaces Favoritos
                       </h2>
-                      <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
+                      <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">
                         {links.filter(l => l.isFavorite).length} enlace(s) destacados con la estrellita dorada
                       </p>
                     </div>
@@ -2836,10 +2836,10 @@ export default function LinkNestApp() {
                   {links.filter(l => l.isFavorite).length === 0 ? (
                     <div className="py-16 text-center text-gray-500 dark:text-gray-400 bg-white dark:bg-gray-800 rounded-2xl border border-dashed border-gray-300 dark:border-gray-700 p-8">
                       <Star size={52} className="mx-auto mb-3 text-amber-400 opacity-30" />
-                      <p className="font-semibold text-base mb-1 text-gray-800 dark:text-gray-200">
+                      <p className="font-semibold text-lg mb-1 text-gray-800 dark:text-gray-200">
                         Aún no tienes enlaces favoritos
                       </p>
-                      <p className="text-xs text-gray-400 mb-5 max-w-sm mx-auto">
+                      <p className="text-sm text-gray-400 mb-5 max-w-sm mx-auto">
                         Haz clic en la estrellita amarilla de cualquier enlace para marcarlo como favorito y tenerlo a mano aquí.
                       </p>
                       <button
@@ -2848,13 +2848,13 @@ export default function LinkNestApp() {
                           setMainTab('categories');
                           setActiveCategory(null);
                         }}
-                        className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-semibold transition-colors inline-flex items-center gap-1.5 cursor-pointer"
+                        className="px-4 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-sm font-semibold transition-colors inline-flex items-center gap-1.5 cursor-pointer"
                       >
-                        <Folder size={15} /> Ver Categorías
+                        <Folder size={16} /> Ver Categorías
                       </button>
                     </div>
                   ) : (
-                    <div className="grid grid-cols-1 gap-3 sm:gap-3.5">
+                    <div className="grid grid-cols-1 gap-3.5 sm:gap-4">
                       {links.filter(l => l.isFavorite).map(link => renderLinkCard(link))}
                     </div>
                   )}
@@ -2900,15 +2900,15 @@ export default function LinkNestApp() {
                     return (
                       <div className="space-y-6">
                         {/* Encabezado limpio: Título de la Categoría y Botón Volver en la misma línea */}
-                        <div className="flex items-center justify-between gap-3 pb-2 border-b border-gray-200/60 dark:border-gray-800">
-                          <div className="flex items-center gap-2.5 min-w-0">
+                        <div className="flex items-center justify-between gap-3 pb-3 border-b border-gray-200/60 dark:border-gray-800">
+                          <div className="flex items-center gap-3 min-w-0">
                             <div
                               style={{ backgroundColor: `${activeCatObj?.color || '#3b82f6'}20`, color: activeCatObj?.color || '#3b82f6' }}
-                              className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 shadow-2xs"
+                              className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center shrink-0 shadow-2xs"
                             >
-                              <DynamicIcon name={activeCatObj?.iconName || 'Folder'} size={18} />
+                              <DynamicIcon name={activeCatObj?.iconName || 'Folder'} size={20} />
                             </div>
-                            <h2 className="text-lg sm:text-xl font-bold text-gray-900 dark:text-gray-100 truncate">
+                            <h2 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-gray-100 truncate">
                               {activeCatObj?.name || 'Categoría'}
                             </h2>
                           </div>
@@ -2919,25 +2919,25 @@ export default function LinkNestApp() {
                               setActiveCategory(null);
                               setSelectedSubCategory(null);
                             }}
-                            className="px-3.5 py-1.5 text-xs font-semibold text-gray-700 dark:text-gray-200 hover:text-gray-900 dark:hover:text-white bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 rounded-xl transition-all flex items-center gap-1.5 cursor-pointer border border-gray-200/80 dark:border-gray-750 shrink-0 shadow-2xs hover:shadow-xs active:scale-[0.98]"
+                            className="px-4 py-2 text-sm font-semibold text-gray-700 dark:text-gray-200 hover:text-gray-900 dark:hover:text-white bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 rounded-xl transition-all flex items-center gap-1.5 cursor-pointer border border-gray-200/80 dark:border-gray-750 shrink-0 shadow-2xs hover:shadow-xs active:scale-[0.98]"
                           >
-                            <LucideIcons.ArrowLeft size={14} /> 
+                            <LucideIcons.ArrowLeft size={16} /> 
                             <span>Volver</span>
                           </button>
                         </div>
 
                         {/* DESPLIEGUE ELEGANTE Y PROLIJO DE SUBCATEGORÍAS */}
                         {subCats.length > 0 && (
-                          <div className="bg-white/80 dark:bg-gray-800/80 backdrop-blur-md rounded-2xl border border-gray-200/80 dark:border-gray-700/80 p-3.5 sm:p-4 shadow-2xs space-y-3">
+                          <div className="bg-white/80 dark:bg-gray-800/80 backdrop-blur-md rounded-2xl border border-gray-200/80 dark:border-gray-700/80 p-4 sm:p-5 shadow-2xs space-y-3.5">
                             <div className="flex items-center justify-between">
-                              <span className="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider flex items-center gap-1.5">
-                                <Folder size={14} className="text-blue-500" />
+                              <span className="text-sm font-bold text-gray-600 dark:text-gray-300 uppercase tracking-wider flex items-center gap-2">
+                                <Folder size={16} className="text-blue-500" />
                                 Subcategorías
                               </span>
                             </div>
 
                             {/* Píldoras / Botones de Subcategorías Elegantes y Ordenadas Alfabéticamente */}
-                            <div className="flex flex-wrap gap-2 pt-0.5">
+                            <div className="flex flex-wrap gap-2.5 pt-0.5">
 
                               {subCats
                                 .sort((a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: 'base' }))
@@ -2955,7 +2955,7 @@ export default function LinkNestApp() {
                                         backgroundColor: isSelected ? sub.color : `${sub.color}10`,
                                         color: isSelected ? '#ffffff' : undefined
                                       }}
-                                      className={`px-3.5 py-2 rounded-xl text-xs font-semibold transition-all flex items-center gap-2 cursor-pointer border shadow-2xs hover:scale-[1.02] active:scale-[0.98] ${
+                                      className={`px-4 py-2.5 rounded-xl text-sm font-semibold transition-all flex items-center gap-2 cursor-pointer border shadow-2xs hover:scale-[1.02] active:scale-[0.98] ${
                                         !isSelected ? 'text-gray-800 dark:text-gray-100' : 'shadow-sm'
                                       }`}
                                     >
@@ -2963,7 +2963,7 @@ export default function LinkNestApp() {
                                         style={{ color: isSelected ? '#ffffff' : sub.color }}
                                         className="shrink-0"
                                       >
-                                        <DynamicIcon name={sub.iconName} size={14} />
+                                        <DynamicIcon name={sub.iconName} size={16} />
                                       </div>
 
                                       <span>{sub.name}</span>
@@ -2973,7 +2973,7 @@ export default function LinkNestApp() {
                                           backgroundColor: isSelected ? 'rgba(255,255,255,0.25)' : `${sub.color}20`,
                                           color: isSelected ? '#ffffff' : sub.color
                                         }}
-                                        className="text-[10px] font-bold px-1.5 py-0.2 rounded-full shrink-0"
+                                        className="text-xs font-bold px-2 py-0.5 rounded-full shrink-0"
                                       >
                                         {subLinksCount}
                                       </span>
@@ -2990,23 +2990,23 @@ export default function LinkNestApp() {
                           <div className="py-14 px-6 text-center bg-white dark:bg-gray-800 rounded-2xl border border-dashed border-gray-300 dark:border-gray-700 p-8 shadow-xs">
                             <div 
                               style={{ backgroundColor: `${activeCatObj?.color || '#3b82f6'}18`, color: activeCatObj?.color || '#3b82f6' }}
-                              className="w-16 h-16 rounded-2xl mx-auto mb-3 flex items-center justify-center"
+                              className="w-16 h-16 rounded-2xl mx-auto mb-3.5 flex items-center justify-center"
                             >
-                              <Folder size={32} />
+                              <Folder size={34} />
                             </div>
-                            <h4 className="text-base font-bold text-gray-900 dark:text-gray-100 mb-1">
+                            <h4 className="text-lg font-bold text-gray-900 dark:text-gray-100 mb-1.5">
                               Toca una subcategoría arriba para desplegar sus enlaces
                             </h4>
-                            <p className="text-xs text-gray-500 dark:text-gray-400 max-w-md mx-auto mb-5">
+                            <p className="text-sm text-gray-500 dark:text-gray-400 max-w-md mx-auto mb-5">
                               Al presionar en "{subCats[0]?.name}" u otra subcategoría, aparecerán de inmediato todas las pestañas de sus enlaces guardados.
                             </p>
-                            <div className="flex items-center justify-center flex-wrap gap-2">
+                            <div className="flex items-center justify-center flex-wrap gap-2.5">
                               {subCats.slice(0, 3).map(s => (
                                 <button
                                   key={s.id}
                                   type="button"
                                   onClick={() => setSelectedSubCategory(s.id)}
-                                  className="px-3.5 py-1.5 text-xs font-semibold bg-gray-100 dark:bg-gray-700 hover:bg-blue-50 dark:hover:bg-blue-900/30 text-gray-700 dark:text-gray-200 hover:text-blue-600 dark:hover:text-blue-400 rounded-xl transition-colors cursor-pointer"
+                                  className="px-4 py-2 text-sm font-semibold bg-gray-100 dark:bg-gray-700 hover:bg-blue-50 dark:hover:bg-blue-900/30 text-gray-700 dark:text-gray-200 hover:text-blue-600 dark:hover:text-blue-400 rounded-xl transition-colors cursor-pointer"
                                 >
                                   Ver enlaces de {s.name} →
                                 </button>
@@ -3015,15 +3015,15 @@ export default function LinkNestApp() {
                           </div>
                         ) : (
                           /* RECIÉN SE MUESTRAN LOS LINKS SELECCIONADOS */
-                          <div className="space-y-3 pt-1">
+                          <div className="space-y-3.5 pt-1">
 
                             {displayLinks.length === 0 ? (
                               <div className="py-12 text-center text-gray-500 dark:text-gray-400 bg-white dark:bg-gray-800 rounded-2xl border border-dashed border-gray-300 dark:border-gray-700 p-8 shadow-xs">
-                                <LinkIcon size={44} className="mx-auto mb-2.5 text-gray-300 dark:text-gray-600" />
-                                <p className="font-bold text-sm text-gray-800 dark:text-gray-200 mb-1">
+                                <LinkIcon size={46} className="mx-auto mb-3 text-gray-300 dark:text-gray-600" />
+                                <p className="font-bold text-base text-gray-800 dark:text-gray-200 mb-1.5">
                                   Aún no hay enlaces en "{activeTargetTitle}"
                                 </p>
-                                <p className="text-xs text-gray-400 mb-4 max-w-sm mx-auto">
+                                <p className="text-sm text-gray-400 mb-5 max-w-sm mx-auto">
                                   Pega una URL en la barra superior o presiona el botón para añadir el primer enlace.
                                 </p>
                                 <button
@@ -3037,13 +3037,13 @@ export default function LinkNestApp() {
                                     setEditLinkTags('');
                                     setIsLinkModalOpen(true);
                                   }}
-                                  className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold transition-colors inline-flex items-center gap-1.5 cursor-pointer shadow-xs"
+                                  className="px-4 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-sm font-bold transition-colors inline-flex items-center gap-1.5 cursor-pointer shadow-xs"
                                 >
-                                  <Plus size={15} strokeWidth={2.5} /> Añadir primer enlace
+                                  <Plus size={16} strokeWidth={2.5} /> Añadir primer enlace
                                 </button>
                               </div>
                             ) : (
-                              <div className="grid grid-cols-1 gap-3 sm:gap-3.5">
+                              <div className="grid grid-cols-1 gap-3.5 sm:gap-4">
                                 {displayLinks.map(link => renderLinkCard(link))}
                               </div>
                             )}
@@ -3057,28 +3057,28 @@ export default function LinkNestApp() {
                 /* PANTALLA DE INICIO: TODAS LAS CATEGORÍAS */
                 <div>
                   <div className="mb-4">
-                    <p className="text-xs font-semibold text-white tracking-wide">
+                    <p className="text-sm font-semibold text-gray-600 dark:text-gray-200 tracking-wide">
                       {categories.filter(c => c.parentId === null).length} categorías principales • {links.length} enlaces guardados
                     </p>
                   </div>
 
                   {categories.filter(c => c.parentId === null).length === 0 ? (
                     <div className="py-12 text-center text-gray-500 dark:text-gray-400 bg-white dark:bg-gray-800/80 rounded-2xl border border-dashed border-gray-200 dark:border-gray-800 p-6 shadow-2xs">
-                      <Folder size={36} className="mx-auto mb-2 opacity-20 text-blue-500" />
-                      <p className="font-semibold text-sm mb-1 text-gray-800 dark:text-gray-200">No hay categorías aún</p>
-                      <p className="text-xs text-gray-400 mb-4 max-w-xs mx-auto">
+                      <Folder size={40} className="mx-auto mb-2 opacity-20 text-blue-500" />
+                      <p className="font-semibold text-base mb-1 text-gray-800 dark:text-gray-200">No hay categorías aún</p>
+                      <p className="text-sm text-gray-400 mb-4 max-w-xs mx-auto">
                         Crea una categoría desde el menú lateral para organizar tus enlaces.
                       </p>
                       <button
                         type="button"
                         onClick={() => openAddCategoryModal(null)}
-                        className="px-3.5 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-semibold transition-colors inline-flex items-center gap-1.5 shadow-2xs cursor-pointer"
+                        className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-sm font-semibold transition-colors inline-flex items-center gap-1.5 shadow-2xs cursor-pointer"
                       >
-                        <Plus size={14} /> Nueva Categoría
+                        <Plus size={16} /> Nueva Categoría
                       </button>
                     </div>
                   ) : (
-                    <div className="flex flex-col gap-2.5 w-full">
+                    <div className="flex flex-col gap-3 w-full">
                       {[...categories]
                         .filter(c => c.parentId === null)
                         .sort((a, b) => a.name.localeCompare(b.name, 'es', { sensitivity: 'base' }))
@@ -3097,11 +3097,11 @@ export default function LinkNestApp() {
                                 backgroundColor: isDarkMode ? `${cat.color}15` : `${cat.color}10`,
                                 borderColor: `${cat.color}35`
                               }}
-                              className="w-full rounded-xl border px-3.5 py-2.5 hover:shadow-sm hover:-translate-y-0.5 transition-all duration-150 cursor-pointer flex items-center justify-between gap-3 group relative overflow-hidden active:scale-[0.99] text-left"
+                              className="w-full rounded-2xl border px-4 py-3.5 sm:px-5 sm:py-4 hover:shadow-md hover:-translate-y-0.5 transition-all duration-150 cursor-pointer flex items-center justify-between gap-3.5 group relative overflow-hidden active:scale-[0.99] text-left"
                             >
                               {/* Barra lateral de acento con el color de la categoría */}
                               <div 
-                                className="absolute left-0 top-0 bottom-0 w-1 group-hover:w-1.5 transition-all opacity-90"
+                                className="absolute left-0 top-0 bottom-0 w-1.5 group-hover:w-2 transition-all opacity-90"
                                 style={{ backgroundColor: cat.color }}
                               />
 
@@ -3111,15 +3111,15 @@ export default function LinkNestApp() {
                                   backgroundColor: `${cat.color}25`, 
                                   color: cat.color 
                                 }}
-                                className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 shadow-2xs group-hover:scale-105 transition-transform ml-1"
+                                className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center shrink-0 shadow-2xs group-hover:scale-105 transition-transform ml-1"
                               >
-                                <DynamicIcon name={cat.iconName} size={16} />
+                                <DynamicIcon name={cat.iconName} size={20} />
                               </div>
 
                               {/* Nombre de la categoría centrado */}
                               <div className="flex-1 min-w-0 text-center px-2">
                                 <h3 
-                                  className="font-bold text-gray-900 dark:text-gray-100 text-xs sm:text-sm leading-tight group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors truncate"
+                                  className="font-bold text-gray-900 dark:text-gray-100 text-[15px] sm:text-base leading-snug group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors truncate"
                                   title={cat.name}
                                 >
                                   {cat.name}
@@ -3133,11 +3133,11 @@ export default function LinkNestApp() {
                                     color: cat.color, 
                                     backgroundColor: `${cat.color}20` 
                                   }}
-                                  className="text-[11px] font-bold px-2 py-0.5 rounded-md"
+                                  className="text-xs sm:text-[13px] font-bold px-2.5 py-1 rounded-lg"
                                 >
                                   {totalLinks} {totalLinks === 1 ? 'link' : 'links'}
                                 </span>
-                                <ChevronRight size={14} className="text-gray-400 group-hover:text-blue-500 group-hover:translate-x-0.5 transition-all opacity-60" />
+                                <ChevronRight size={16} className="text-gray-400 group-hover:text-blue-500 group-hover:translate-x-0.5 transition-all opacity-70" />
                               </div>
                             </button>
                           );
@@ -3477,18 +3477,18 @@ export default function LinkNestApp() {
       {/* Modal Editar / Crear Enlace */}
       {isLinkModalOpen && (
         <div className="fixed inset-0 bg-black/60 backdrop-blur-xs z-[100] flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
-          <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-2xl w-full max-w-lg overflow-hidden flex flex-col border border-gray-100 dark:border-gray-700/80 my-auto animate-in fade-in zoom-in-95 duration-150">
+          <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-2xl w-full max-w-xl overflow-hidden flex flex-col border border-gray-100 dark:border-gray-700/80 my-auto animate-in fade-in zoom-in-95 duration-150">
             {/* Header */}
             <div className="p-4 sm:p-5 border-b border-gray-100 dark:border-gray-700/70 flex justify-between items-start bg-gradient-to-r from-blue-50/60 to-indigo-50/40 dark:from-gray-800 dark:to-gray-800">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-600 text-white flex items-center justify-center shadow-md shadow-blue-500/20 shrink-0">
-                  {editingLink ? <Edit2 size={18} /> : <LinkIcon size={18} />}
+              <div className="flex items-center gap-3.5">
+                <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-600 text-white flex items-center justify-center shadow-md shadow-blue-500/20 shrink-0">
+                  {editingLink ? <Edit2 size={20} /> : <LinkIcon size={20} />}
                 </div>
                 <div>
-                  <h2 className="text-lg font-bold text-gray-900 dark:text-white leading-tight">
+                  <h2 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white leading-tight">
                     {editingLink ? 'Editar Enlace' : 'Guardar Nuevo Enlace'}
                   </h2>
-                  <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
+                  <p className="text-sm text-gray-500 dark:text-gray-400 mt-0.5">
                     {editingLink 
                       ? 'Actualiza los datos o reubica el enlace en tus categorías.' 
                       : 'Revisa los detalles y clasifica tu enlace para encontrarlo siempre.'}
@@ -3499,17 +3499,17 @@ export default function LinkNestApp() {
                 onClick={() => setIsLinkModalOpen(false)} 
                 className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 p-1.5 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors cursor-pointer"
               >
-                <X size={18} />
+                <X size={20} />
               </button>
             </div>
             
-            <div className="p-4 sm:p-5 overflow-y-auto space-y-4 max-h-[70vh]">
+            <div className="p-4 sm:p-6 overflow-y-auto space-y-5 max-h-[75vh]">
               {/* Tarjeta de URL Detectada */}
-              <div className="bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200/80 dark:border-blue-800/60 rounded-xl p-3.5 space-y-2">
-                <div className="flex items-center justify-between">
+              <div className="bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200/80 dark:border-blue-800/60 rounded-xl p-4 space-y-2.5">
+                <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2 min-w-0">
                     {/* Favicon del dominio */}
-                    <div className="w-6 h-6 rounded-md bg-white dark:bg-gray-800 border border-blue-200 dark:border-blue-700 flex items-center justify-center overflow-hidden shrink-0 shadow-2xs">
+                    <div className="w-7 h-7 rounded-md bg-white dark:bg-gray-800 border border-blue-200 dark:border-blue-700 flex items-center justify-center overflow-hidden shrink-0 shadow-2xs">
                       {(() => {
                         let domain = '';
                         try {
@@ -3530,10 +3530,10 @@ export default function LinkNestApp() {
                             />
                           );
                         }
-                        return <Globe size={14} className="text-blue-500" />;
+                        return <Globe size={16} className="text-blue-500" />;
                       })()}
                     </div>
-                    <span className="text-xs font-bold text-blue-900 dark:text-blue-200 truncate">
+                    <span className="text-sm font-bold text-blue-900 dark:text-blue-200 truncate">
                       {(() => {
                         try {
                           const u = editLinkUrl.startsWith('http') ? editLinkUrl : `https://${editLinkUrl}`;
@@ -3545,8 +3545,8 @@ export default function LinkNestApp() {
                     </span>
                   </div>
                   
-                  <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-700 dark:text-emerald-300 bg-emerald-100 dark:bg-emerald-900/40 px-2 py-0.5 rounded-full shrink-0">
-                    <Check size={11} strokeWidth={3} /> Enlace detectado
+                  <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 dark:text-emerald-300 bg-emerald-100 dark:bg-emerald-900/40 px-2.5 py-0.5 rounded-full shrink-0">
+                    <Check size={12} strokeWidth={3} /> Enlace detectado
                   </span>
                 </div>
 
@@ -3556,17 +3556,17 @@ export default function LinkNestApp() {
                     value={editLinkUrl}
                     onChange={e => setEditLinkUrl(e.target.value)}
                     placeholder="https://ejemplo.com"
-                    className="w-full pl-3 pr-8 py-2 bg-white dark:bg-gray-900 border border-blue-200 dark:border-blue-800/80 rounded-lg text-xs sm:text-sm font-semibold text-blue-700 dark:text-blue-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+                    className="w-full pl-3.5 pr-9 py-2.5 bg-white dark:bg-gray-900 border border-blue-200 dark:border-blue-800/80 rounded-lg text-sm sm:text-base font-semibold text-blue-700 dark:text-blue-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
                   />
                   {editLinkUrl && (
                     <a 
                       href={editLinkUrl.startsWith('http') ? editLinkUrl : `https://${editLinkUrl}`} 
                       target="_blank" 
                       rel="noopener noreferrer"
-                      className="absolute right-2.5 top-1/2 -translate-y-1/2 text-blue-400 hover:text-blue-600 dark:hover:text-blue-200"
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-blue-400 hover:text-blue-600 dark:hover:text-blue-200"
                       title="Probar enlace"
                     >
-                      <ExternalLink size={14} />
+                      <ExternalLink size={16} />
                     </a>
                   )}
                 </div>
@@ -3574,7 +3574,7 @@ export default function LinkNestApp() {
               
               {/* Título */}
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300 mb-1.5">
+                <label className="block text-sm font-bold uppercase tracking-wide text-gray-700 dark:text-gray-300 mb-1.5">
                   Título del Enlace <span className="text-red-500">*</span>
                 </label>
                 <input 
@@ -3582,14 +3582,14 @@ export default function LinkNestApp() {
                   value={editLinkTitle}
                   onChange={e => setEditLinkTitle(e.target.value)}
                   placeholder="ej. Guía de programación, Mi receta favorita, etc."
-                  className="w-full px-3.5 py-2.5 border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-white rounded-xl text-sm font-semibold placeholder-gray-400 dark:placeholder-gray-500 focus:bg-white dark:focus:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+                  className="w-full px-4 py-3 border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-white rounded-xl text-base font-semibold placeholder-gray-400 dark:placeholder-gray-500 focus:bg-white dark:focus:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
                   required
                 />
               </div>
 
               {/* Categoría con selector visual */}
               <div className="relative">
-                <label className="block text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300 mb-1.5">
+                <label className="block text-sm font-bold uppercase tracking-wide text-gray-700 dark:text-gray-300 mb-1.5">
                   Categoría <span className="text-red-500">*</span>
                 </label>
                 
@@ -3597,13 +3597,13 @@ export default function LinkNestApp() {
                 <button
                   type="button"
                   onClick={() => setIsCatSelectorOpen(!isCatSelectorOpen)}
-                  className={`w-full px-3.5 py-2.5 border rounded-xl flex items-center justify-between text-left transition-all cursor-pointer ${
+                  className={`w-full px-4 py-3 border rounded-xl flex items-center justify-between text-left transition-all cursor-pointer ${
                     editLinkCat 
                       ? 'border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 hover:border-blue-400' 
                       : 'border-amber-300 dark:border-amber-600/70 bg-amber-50/50 dark:bg-amber-950/20'
                   }`}
                 >
-                  <div className="flex items-center gap-2.5 min-w-0">
+                  <div className="flex items-center gap-3 min-w-0">
                     {(() => {
                       const selectedCat = categories.find(c => c.id === editLinkCat);
                       if (selectedCat) {
@@ -3612,16 +3612,16 @@ export default function LinkNestApp() {
                           <>
                             <div 
                               style={{ backgroundColor: `${selectedCat.color}20`, color: selectedCat.color }}
-                              className="w-7 h-7 rounded-lg flex items-center justify-center shrink-0"
+                              className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0"
                             >
-                              <DynamicIcon name={selectedCat.iconName} size={15} />
+                              <DynamicIcon name={selectedCat.iconName} size={17} />
                             </div>
                             <div className="min-w-0">
-                              <span className="text-sm font-semibold text-gray-900 dark:text-white block truncate">
+                              <span className="text-base font-semibold text-gray-900 dark:text-white block truncate">
                                 {selectedCat.name}
                               </span>
                               {path.length > 1 && (
-                                <span className="text-[10px] text-gray-500 dark:text-gray-400 block truncate">
+                                <span className="text-xs text-gray-500 dark:text-gray-400 block truncate">
                                   {path.map(p => p.name).join(' › ')}
                                 </span>
                               )}
@@ -3630,26 +3630,26 @@ export default function LinkNestApp() {
                         );
                       }
                       return (
-                        <span className="text-sm text-gray-500 dark:text-gray-400 font-medium">
+                        <span className="text-base text-gray-500 dark:text-gray-400 font-medium">
                           Selecciona una categoría...
                         </span>
                       );
                     })()}
                   </div>
-                  <ChevronDown size={18} className={`text-gray-400 transition-transform ${isCatSelectorOpen ? 'rotate-180' : ''}`} />
+                  <ChevronDown size={20} className={`text-gray-400 transition-transform ${isCatSelectorOpen ? 'rotate-180' : ''}`} />
                 </button>
                 
                 {/* Desplegable de Categorías */}
                 {isCatSelectorOpen && (
-                  <div className="absolute z-50 left-0 right-0 mt-1.5 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl shadow-2xl max-h-56 overflow-y-auto divide-y divide-gray-100 dark:divide-gray-700/60 animate-in fade-in duration-100">
+                  <div className="absolute z-50 left-0 right-0 mt-1.5 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl shadow-2xl max-h-64 overflow-y-auto divide-y divide-gray-100 dark:divide-gray-700/60 animate-in fade-in duration-100">
                     {categories.filter(c => c.parentId === null).map(cat => {
                       const hasChildren = categories.some(c => c.parentId === cat.id);
                       const isExpanded = modalExpandedCats[cat.id];
                       const isSelected = editLinkCat === cat.id;
                       return (
-                        <div key={cat.id} className="p-1">
+                        <div key={cat.id} className="p-1.5">
                           <div 
-                            className={`flex items-center justify-between px-2.5 py-2 rounded-lg text-sm cursor-pointer transition-colors ${
+                            className={`flex items-center justify-between px-3 py-2.5 rounded-lg text-base cursor-pointer transition-colors ${
                               isSelected 
                                 ? 'bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 font-semibold' 
                                 : 'text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700/60'
@@ -3666,9 +3666,9 @@ export default function LinkNestApp() {
                             <div className="flex items-center gap-2.5">
                               <div 
                                 style={{ backgroundColor: `${cat.color}20`, color: cat.color }}
-                                className="w-6 h-6 rounded-md flex items-center justify-center shrink-0"
+                                className="w-7 h-7 rounded-md flex items-center justify-center shrink-0"
                               >
-                                <DynamicIcon name={cat.iconName} size={13} />
+                                <DynamicIcon name={cat.iconName} size={15} />
                               </div>
                               <span>{cat.name}</span>
                             </div>
@@ -3678,19 +3678,19 @@ export default function LinkNestApp() {
                                 onClick={(e) => toggleModalExpand(cat.id, e)} 
                                 className="p-1 hover:bg-gray-200 dark:hover:bg-gray-600 rounded text-gray-400"
                               >
-                                <ChevronDown size={14} className={`transition-transform ${isExpanded ? 'rotate-180' : ''}`} />
+                                <ChevronDown size={16} className={`transition-transform ${isExpanded ? 'rotate-180' : ''}`} />
                               </button>
                             ) : isSelected && (
-                              <Check size={16} className="text-blue-600 dark:text-blue-400" />
+                              <Check size={18} className="text-blue-600 dark:text-blue-400" />
                             )}
                           </div>
                           
                           {/* Subcategorías */}
                           {hasChildren && isExpanded && (
-                            <div className="ml-3 pl-3 border-l-2 border-gray-100 dark:border-gray-700 space-y-0.5 my-1">
+                            <div className="ml-3 pl-3 border-l-2 border-gray-100 dark:border-gray-700 space-y-1 my-1">
                               {/* Opción de guardar directamente en la categoría padre */}
                               <div 
-                                className={`flex items-center justify-between px-2.5 py-1.5 rounded-md text-xs cursor-pointer transition-colors ${
+                                className={`flex items-center justify-between px-3 py-2 rounded-md text-sm cursor-pointer transition-colors ${
                                   isSelected 
                                     ? 'bg-blue-50 dark:bg-blue-900/30 text-blue-600 font-medium' 
                                     : 'text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700/50'
@@ -3698,30 +3698,30 @@ export default function LinkNestApp() {
                                 onClick={() => { setEditLinkCat(cat.id); setIsCatSelectorOpen(false); }}
                               >
                                 <span>↳ Guardar en categoría principal "{cat.name}"</span>
-                                {isSelected && <Check size={13} className="text-blue-600" />}
+                                {isSelected && <Check size={15} className="text-blue-600" />}
                               </div>
                               {categories.filter(c => c.parentId === cat.id).map(sub => {
                                 const isSubSelected = editLinkCat === sub.id;
                                 return (
                                   <div 
                                     key={sub.id}
-                                    className={`flex items-center justify-between px-2.5 py-1.5 rounded-md text-xs cursor-pointer transition-colors ${
+                                    className={`flex items-center justify-between px-3 py-2 rounded-md text-sm cursor-pointer transition-colors ${
                                       isSubSelected 
                                         ? 'bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-300 font-semibold' 
                                         : 'text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/50'
                                     }`}
                                     onClick={() => { setEditLinkCat(sub.id); setIsCatSelectorOpen(false); }}
                                   >
-                                    <div className="flex items-center gap-2">
+                                    <div className="flex items-center gap-2.5">
                                       <div 
                                         style={{ backgroundColor: `${sub.color}20`, color: sub.color }}
-                                        className="w-5 h-5 rounded flex items-center justify-center shrink-0"
+                                        className="w-6 h-6 rounded flex items-center justify-center shrink-0"
                                       >
-                                        <DynamicIcon name={sub.iconName} size={11} />
+                                        <DynamicIcon name={sub.iconName} size={13} />
                                       </div>
                                       <span>{sub.name}</span>
                                     </div>
-                                    {isSubSelected && <Check size={13} className="text-blue-600" />}
+                                    {isSubSelected && <Check size={15} className="text-blue-600" />}
                                   </div>
                                 );
                               })}
@@ -3736,38 +3736,38 @@ export default function LinkNestApp() {
 
               {/* Descripción */}
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300 mb-1.5">
+                <label className="block text-sm font-bold uppercase tracking-wide text-gray-700 dark:text-gray-300 mb-1.5">
                   Descripción o Notas <span className="text-gray-400 font-normal lowercase">(opcional)</span>
                 </label>
                 <textarea 
                   value={editLinkDesc}
                   onChange={e => setEditLinkDesc(e.target.value)}
                   placeholder="Escribe detalles importantes, recordatorio o notas personales..."
-                  rows={2}
-                  className="w-full px-3.5 py-2.5 border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-white rounded-xl text-sm placeholder-gray-400 dark:placeholder-gray-500 focus:bg-white dark:focus:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all resize-none"
+                  rows={3}
+                  className="w-full px-4 py-3 border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-white rounded-xl text-base placeholder-gray-400 dark:placeholder-gray-500 focus:bg-white dark:focus:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all resize-none"
                 />
               </div>
 
               {/* Etiquetas */}
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300 mb-1.5">
+                <label className="block text-sm font-bold uppercase tracking-wide text-gray-700 dark:text-gray-300 mb-1.5">
                   Etiquetas <span className="text-gray-400 font-normal lowercase">(opcional, separadas por coma)</span>
                 </label>
                 <div className="relative">
-                  <Hash className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" size={15} />
+                  <Hash className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400" size={17} />
                   <input 
                     type="text" 
                     value={editLinkTags}
                     onChange={e => setEditLinkTags(e.target.value)}
                     placeholder="trabajo, tutorial, importante"
-                    className="w-full pl-9 pr-3.5 py-2.5 border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-white rounded-xl text-sm placeholder-gray-400 dark:placeholder-gray-500 focus:bg-white dark:focus:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+                    className="w-full pl-10 pr-4 py-3 border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-white rounded-xl text-base placeholder-gray-400 dark:placeholder-gray-500 focus:bg-white dark:focus:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
                   />
                 </div>
                 {/* Preview de chips de etiquetas si se escribieron */}
                 {editLinkTags.trim() !== '' && (
-                  <div className="flex flex-wrap gap-1.5 mt-2">
+                  <div className="flex flex-wrap gap-1.5 mt-2.5">
                     {editLinkTags.split(',').map(t => t.trim()).filter(Boolean).map((t, idx) => (
-                      <span key={idx} className="inline-flex items-center gap-1 text-[11px] font-medium bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-300 border border-blue-200 dark:border-blue-800 px-2 py-0.5 rounded-md">
+                      <span key={idx} className="inline-flex items-center gap-1 text-xs sm:text-sm font-medium bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-300 border border-blue-200 dark:border-blue-800 px-2.5 py-0.5 rounded-md">
                         #{t}
                       </span>
                     ))}
@@ -3781,7 +3781,7 @@ export default function LinkNestApp() {
               <button 
                 type="button"
                 onClick={() => setIsLinkModalOpen(false)}
-                className="px-4 py-2.5 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700 rounded-xl text-sm font-semibold transition-colors cursor-pointer"
+                className="px-4 py-2.5 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700 rounded-xl text-base font-semibold transition-colors cursor-pointer"
               >
                 Cancelar
               </button>
@@ -3789,9 +3789,9 @@ export default function LinkNestApp() {
                 type="button"
                 onClick={saveEditedLink}
                 disabled={!editLinkTitle.trim() || !editLinkCat}
-                className="px-6 py-2.5 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 disabled:opacity-40 disabled:cursor-not-allowed text-white rounded-xl text-sm font-bold transition-all shadow-md hover:shadow-lg flex items-center gap-2 cursor-pointer"
+                className="px-6 py-2.5 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 disabled:opacity-40 disabled:cursor-not-allowed text-white rounded-xl text-base font-bold transition-all shadow-md hover:shadow-lg flex items-center gap-2 cursor-pointer"
               >
-                <Check size={16} strokeWidth={2.5} />
+                <Check size={18} strokeWidth={2.5} />
                 {editingLink ? 'Actualizar Enlace' : 'Guardar Enlace'}
               </button>
             </div>
@@ -4163,61 +4163,61 @@ export default function LinkNestApp() {
       {/* PANTALLA DE GUARDADO EXACTA SEGÚN INDICACIONES */}
       {sharedTargetLink && (
         <div className="fixed inset-0 z-[90] bg-black/60 dark:bg-black/80 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 overflow-y-auto animate-in fade-in duration-150">
-          <div className="bg-white dark:bg-gray-900 rounded-2xl shadow-xl w-full max-w-md overflow-hidden border border-gray-200 dark:border-gray-800 my-auto flex flex-col">
+          <div className="bg-white dark:bg-gray-900 rounded-2xl shadow-xl w-full max-w-lg overflow-hidden border border-gray-200 dark:border-gray-800 my-auto flex flex-col">
             
             {/* 1. Encabezado: Nombre de la app AnotaLink arriba de todo y título 'Guardar enlace' centrado */}
-            <div className="pt-3.5 pb-2.5 px-4 border-b border-gray-100 dark:border-gray-800 text-center relative">
+            <div className="pt-4 pb-3 px-5 border-b border-gray-100 dark:border-gray-800 text-center relative">
               <div className="flex items-center justify-center gap-1.5 mb-0.5">
-                <Folder size={14} className="text-blue-500" />
-                <span className="text-xs font-bold text-blue-600 dark:text-blue-400 tracking-wide">
+                <Folder size={16} className="text-blue-500" />
+                <span className="text-sm font-bold text-blue-600 dark:text-blue-400 tracking-wide">
                   AnotaLink
                 </span>
               </div>
-              <h2 className="text-base sm:text-lg font-bold text-gray-900 dark:text-white">
+              <h2 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white">
                 Guardar enlace
               </h2>
               <button 
                 type="button"
                 onClick={handleDismissSharedScreen}
-                className="absolute right-3 top-3.5 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 p-1 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors cursor-pointer"
+                className="absolute right-3.5 top-4 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 p-1.5 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors cursor-pointer"
                 title="Cerrar"
               >
-                <X size={18} />
+                <X size={20} />
               </button>
             </div>
 
             {/* Contenido */}
-            <div className="p-4 overflow-y-auto space-y-3.5 max-h-[80vh]">
+            <div className="p-4 sm:p-5 overflow-y-auto space-y-4 max-h-[82vh]">
               {sharedLinkSavedSuccess ? (
                 /* Estado Éxito */
-                <div className="text-center py-5 px-2 space-y-3">
-                  <div className="w-14 h-14 mx-auto rounded-full bg-emerald-100 dark:bg-emerald-950/60 border-2 border-emerald-400 dark:border-emerald-600 flex items-center justify-center text-emerald-600 dark:text-emerald-400 shadow-sm animate-in zoom-in-75 duration-150">
-                    <CheckCircle2 size={34} strokeWidth={2.5} />
+                <div className="text-center py-6 px-2 space-y-3.5">
+                  <div className="w-16 h-16 mx-auto rounded-full bg-emerald-100 dark:bg-emerald-950/60 border-2 border-emerald-400 dark:border-emerald-600 flex items-center justify-center text-emerald-600 dark:text-emerald-400 shadow-sm animate-in zoom-in-75 duration-150">
+                    <CheckCircle2 size={38} strokeWidth={2.5} />
                   </div>
                   <div>
-                    <h3 className="text-base font-bold text-gray-900 dark:text-white">
+                    <h3 className="text-lg sm:text-xl font-bold text-gray-900 dark:text-white">
                       ¡Enlace guardado con éxito!
                     </h3>
-                    <p className="text-xs text-gray-600 dark:text-gray-300 mt-0.5">
+                    <p className="text-sm sm:text-base text-gray-600 dark:text-gray-300 mt-1">
                       Se guardó en <span className="font-bold text-blue-600 dark:text-blue-400">"{sharedLinkSavedCategoryName}"</span>
                     </p>
                   </div>
 
-                  <div className="pt-2 flex flex-col sm:flex-row gap-2 justify-center max-w-xs mx-auto">
+                  <div className="pt-2 flex flex-col sm:flex-row gap-2.5 justify-center max-w-sm mx-auto">
                     {sharedTargetLink.categoryId && (
                       <button
                         type="button"
                         onClick={handleViewSavedCategory}
-                        className="w-full py-2 px-3 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-bold text-xs shadow-xs transition-all flex items-center justify-center gap-1.5 cursor-pointer"
+                        className="w-full py-2.5 px-4 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-bold text-sm sm:text-base shadow-xs transition-all flex items-center justify-center gap-1.5 cursor-pointer"
                       >
-                        <Folder size={14} />
+                        <Folder size={16} />
                         <span>Ir a la categoría</span>
                       </button>
                     )}
                     <button
                       type="button"
                       onClick={handleDismissSharedScreen}
-                      className="w-full py-2 px-3 bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 text-gray-800 dark:text-gray-100 rounded-xl font-bold text-xs transition-all flex items-center justify-center cursor-pointer"
+                      className="w-full py-2.5 px-4 bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 text-gray-800 dark:text-gray-100 rounded-xl font-bold text-sm sm:text-base transition-all flex items-center justify-center cursor-pointer"
                     >
                       <span>Cerrar</span>
                     </button>
@@ -4228,8 +4228,8 @@ export default function LinkNestApp() {
                 <>
                   {/* 2. Logo o miniatura de la red de donde se comparte */}
                   <div className="flex items-center justify-center py-1">
-                    <div className="flex flex-col items-center gap-1">
-                      <div className="w-12 h-12 rounded-2xl bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 flex items-center justify-center overflow-hidden shadow-2xs">
+                    <div className="flex flex-col items-center gap-1.5">
+                      <div className="w-14 h-14 rounded-2xl bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 flex items-center justify-center overflow-hidden shadow-2xs">
                         {(() => {
                           let domain = '';
                           try {
@@ -4241,15 +4241,15 @@ export default function LinkNestApp() {
                               <img 
                                 src={`https://www.google.com/s2/favicons?domain=${domain}&sz=128`}
                                 alt="Logo" 
-                                className="w-8 h-8 object-contain"
+                                className="w-9 h-9 object-contain"
                                 onError={(e) => { (e.target as HTMLElement).style.display = 'none'; }}
                               />
                             );
                           }
-                          return <Globe size={24} className="text-blue-500" />;
+                          return <Globe size={26} className="text-blue-500" />;
                         })()}
                       </div>
-                      <span className="text-[11px] font-semibold text-gray-500 dark:text-gray-400">
+                      <span className="text-sm font-semibold text-gray-500 dark:text-gray-400">
                         {(() => {
                           try {
                             const u = sharedTargetLink.url.startsWith('http') ? sharedTargetLink.url : `https://${sharedTargetLink.url}`;
@@ -4264,7 +4264,7 @@ export default function LinkNestApp() {
 
                   {/* 3. Leyenda 'Título del enlace' y cajón para el título vacío */}
                   <div>
-                    <label className="block text-xs font-bold text-gray-700 dark:text-gray-300 mb-1">
+                    <label className="block text-sm sm:text-base font-bold text-gray-700 dark:text-gray-300 mb-1.5">
                       Título del enlace
                     </label>
                     <input 
@@ -4272,48 +4272,48 @@ export default function LinkNestApp() {
                       value={sharedTargetLink.title}
                       onChange={(e) => setSharedTargetLink(prev => prev ? ({ ...prev, title: e.target.value }) : null)}
                       placeholder="Escribe el título aquí..."
-                      className="w-full px-3 py-2 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 rounded-xl text-xs sm:text-sm font-medium text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all shadow-2xs"
+                      className="w-full px-3.5 py-2.5 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 rounded-xl text-sm sm:text-base font-medium text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all shadow-2xs"
                       autoFocus
                     />
                   </div>
 
                   {/* 4. Título 'Categoría' y botón 'Nueva' en la misma línea */}
                   <div className="flex items-center justify-between pt-1">
-                    <span className="text-xs font-bold text-gray-700 dark:text-gray-300">
+                    <span className="text-sm sm:text-base font-bold text-gray-700 dark:text-gray-300">
                       Categoría
                     </span>
                     <button
                       type="button"
                       onClick={() => openAddCategoryModal(null)}
-                      className="inline-flex items-center gap-1 px-2.5 py-0.5 text-xs font-bold text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-900/30 hover:bg-blue-100 dark:hover:bg-blue-900/50 rounded-lg transition-colors cursor-pointer border border-blue-200 dark:border-blue-800"
+                      className="inline-flex items-center gap-1 px-3 py-1 text-sm font-bold text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-900/30 hover:bg-blue-100 dark:hover:bg-blue-900/50 rounded-lg transition-colors cursor-pointer border border-blue-200 dark:border-blue-800"
                     >
-                      <Plus size={12} strokeWidth={2.5} />
+                      <Plus size={14} strokeWidth={2.5} />
                       <span>Nueva</span>
                     </button>
                   </div>
 
                   {/* 5. Categorías ordenadas alfabéticamente en forma de pestañas de una sola línea con nombre y color, checkbox, y flechita hacia abajo para desplegar subcategorías con checkbox */}
-                  <div className="border border-gray-200 dark:border-gray-700 rounded-xl bg-white dark:bg-gray-900 max-h-52 overflow-y-auto p-1.5 space-y-1">
+                  <div className="border border-gray-200 dark:border-gray-700 rounded-xl bg-white dark:bg-gray-900 max-h-64 overflow-y-auto p-2 space-y-1.5">
                     {/* Opción Sin categoría */}
                     <div 
                       onClick={() => setSharedTargetLink(prev => prev ? ({ ...prev, categoryId: prev.categoryId === null ? null : null }) : null)}
-                      className={`w-full px-2.5 py-1.5 rounded-lg border flex items-center justify-between text-xs cursor-pointer transition-all ${
+                      className={`w-full px-3 py-2.5 rounded-lg border flex items-center justify-between text-sm sm:text-base cursor-pointer transition-all ${
                         sharedTargetLink.categoryId === null
                           ? 'bg-blue-50 dark:bg-blue-900/30 border-blue-400 dark:border-blue-600 text-blue-900 dark:text-blue-100 font-bold'
                           : 'bg-gray-50 dark:bg-gray-800/80 hover:bg-gray-100 dark:hover:bg-gray-800 border-gray-200 dark:border-gray-700 text-gray-800 dark:text-gray-200 font-medium'
                       }`}
                     >
-                      <div className="flex items-center gap-2 min-w-0">
+                      <div className="flex items-center gap-2.5 min-w-0">
                         {/* Checkbox */}
-                        <div className={`w-4 h-4 rounded border flex items-center justify-center shrink-0 transition-colors ${
+                        <div className={`w-5 h-5 rounded border flex items-center justify-center shrink-0 transition-colors ${
                           sharedTargetLink.categoryId === null
                             ? 'bg-blue-600 border-blue-600 text-white'
                             : 'border-gray-400 dark:border-gray-500 bg-white dark:bg-gray-900'
                         }`}>
-                          {sharedTargetLink.categoryId === null && <Check size={11} strokeWidth={3} />}
+                          {sharedTargetLink.categoryId === null && <Check size={13} strokeWidth={3} />}
                         </div>
-                        <div className="w-4 h-4 rounded flex items-center justify-center bg-gray-200 dark:bg-gray-700 text-gray-600 dark:text-gray-300 shrink-0">
-                          <Folder size={11} />
+                        <div className="w-5 h-5 rounded flex items-center justify-center bg-gray-200 dark:bg-gray-700 text-gray-600 dark:text-gray-300 shrink-0">
+                          <Folder size={13} />
                         </div>
                         <span className="truncate">Sin categoría (General)</span>
                       </div>
@@ -4332,7 +4332,7 @@ export default function LinkNestApp() {
                         const isSelected = sharedTargetLink.categoryId === cat.id;
 
                         return (
-                          <div key={cat.id} className="space-y-1">
+                          <div key={cat.id} className="space-y-1.5">
                             {/* Pestaña de una sola línea de la Categoría */}
                             <div 
                               onClick={() => {
@@ -4341,28 +4341,28 @@ export default function LinkNestApp() {
                                   categoryId: prev.categoryId === cat.id ? null : cat.id
                                 }) : null);
                               }}
-                              className={`w-full px-2.5 py-1.5 rounded-lg border flex items-center justify-between text-xs cursor-pointer transition-all ${
+                              className={`w-full px-3 py-2.5 rounded-lg border flex items-center justify-between text-sm sm:text-base cursor-pointer transition-all ${
                                 isSelected
                                   ? 'bg-blue-50 dark:bg-blue-900/30 border-blue-400 dark:border-blue-600 text-blue-900 dark:text-blue-100 font-bold'
                                   : 'bg-gray-50 dark:bg-gray-800/80 hover:bg-gray-100 dark:hover:bg-gray-800 border-gray-200 dark:border-gray-700 text-gray-900 dark:text-white font-medium'
                               }`}
                             >
-                              <div className="flex items-center gap-2 min-w-0">
+                              <div className="flex items-center gap-2.5 min-w-0">
                                 {/* Checkbox */}
-                                <div className={`w-4 h-4 rounded border flex items-center justify-center shrink-0 transition-colors ${
+                                <div className={`w-5 h-5 rounded border flex items-center justify-center shrink-0 transition-colors ${
                                   isSelected
                                     ? 'bg-blue-600 border-blue-600 text-white'
                                     : 'border-gray-400 dark:border-gray-500 bg-white dark:bg-gray-900'
                                 }`}>
-                                  {isSelected && <Check size={11} strokeWidth={3} />}
+                                  {isSelected && <Check size={13} strokeWidth={3} />}
                                 </div>
 
                                 {/* Icono y Color de la categoría */}
                                 <div 
                                   style={{ backgroundColor: `${cat.color}25`, color: cat.color }}
-                                  className="w-4 h-4 rounded flex items-center justify-center shrink-0 font-bold"
+                                  className="w-5 h-5 rounded flex items-center justify-center shrink-0 font-bold"
                                 >
-                                  <DynamicIcon name={cat.iconName} size={11} />
+                                  <DynamicIcon name={cat.iconName} size={13} />
                                 </div>
                                 <span className="truncate">{cat.name}</span>
                               </div>
@@ -4378,14 +4378,14 @@ export default function LinkNestApp() {
                                   className="p-1 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 rounded transition-colors"
                                   title={isExpanded ? "Ocultar subcategorías" : "Ver subcategorías"}
                                 >
-                                  <ChevronDown size={15} className={`transition-transform duration-200 ${isExpanded ? 'rotate-180' : ''}`} />
+                                  <ChevronDown size={18} className={`transition-transform duration-200 ${isExpanded ? 'rotate-180' : ''}`} />
                                 </button>
                               )}
                             </div>
 
                             {/* Subcategorías con subnivel y sus propios checkbox */}
                             {hasChildren && isExpanded && (
-                              <div className="ml-5 pl-2 border-l-2 border-gray-200 dark:border-gray-700 space-y-1 my-1">
+                              <div className="ml-5 pl-2.5 border-l-2 border-gray-200 dark:border-gray-700 space-y-1.5 my-1">
                                 {subCats.map(sub => {
                                   const isSubSelected = sharedTargetLink.categoryId === sub.id;
                                   return (
@@ -4397,28 +4397,28 @@ export default function LinkNestApp() {
                                           categoryId: prev.categoryId === sub.id ? null : sub.id
                                         }) : null);
                                       }}
-                                      className={`w-full px-2 py-1 rounded-md border flex items-center justify-between text-xs cursor-pointer transition-all ${
+                                      className={`w-full px-3 py-2 rounded-md border flex items-center justify-between text-sm cursor-pointer transition-all ${
                                         isSubSelected
                                           ? 'bg-blue-50 dark:bg-blue-900/30 border-blue-400 dark:border-blue-600 text-blue-900 dark:text-blue-100 font-bold'
                                           : 'bg-white dark:bg-gray-800/60 hover:bg-gray-100 dark:hover:bg-gray-800 border-gray-200 dark:border-gray-700 text-gray-800 dark:text-gray-200 font-medium'
                                       }`}
                                     >
-                                      <div className="flex items-center gap-2 min-w-0">
+                                      <div className="flex items-center gap-2.5 min-w-0">
                                         {/* Checkbox Subcategoría */}
-                                        <div className={`w-3.5 h-3.5 rounded border flex items-center justify-center shrink-0 transition-colors ${
+                                        <div className={`w-4 h-4 rounded border flex items-center justify-center shrink-0 transition-colors ${
                                           isSubSelected
                                             ? 'bg-blue-600 border-blue-600 text-white'
                                             : 'border-gray-400 dark:border-gray-500 bg-white dark:bg-gray-900'
                                         }`}>
-                                          {isSubSelected && <Check size={10} strokeWidth={3} />}
+                                          {isSubSelected && <Check size={11} strokeWidth={3} />}
                                         </div>
 
                                         {/* Color y Nombre Subcategoría */}
                                         <div 
                                           style={{ backgroundColor: `${sub.color}25`, color: sub.color }}
-                                          className="w-3.5 h-3.5 rounded flex items-center justify-center shrink-0 font-bold"
+                                          className="w-4 h-4 rounded flex items-center justify-center shrink-0 font-bold"
                                         >
-                                          <DynamicIcon name={sub.iconName} size={10} />
+                                          <DynamicIcon name={sub.iconName} size={12} />
                                         </div>
                                         <span className="truncate">{sub.name}</span>
                                       </div>
@@ -4433,40 +4433,40 @@ export default function LinkNestApp() {
                   </div>
 
                   {/* 6. Al final del cajón de categorías: botón de favoritos con el iconito y sugiriendo el de etiquetas */}
-                  <div className="flex items-center gap-2 pt-1">
+                  <div className="flex items-center gap-2.5 pt-1">
                     {/* Botón Favorito con iconito */}
                     <button
                       type="button"
                       onClick={() => setSharedTargetLink(prev => prev ? ({ ...prev, isFavorite: !prev.isFavorite }) : null)}
-                      className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer border shrink-0 ${
+                      className={`px-3.5 py-2 rounded-xl text-sm font-bold transition-all flex items-center gap-1.5 cursor-pointer border shrink-0 ${
                         sharedTargetLink.isFavorite
                           ? 'bg-amber-50 text-amber-700 border-amber-300 dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-700 shadow-2xs'
                           : 'bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 border-gray-300 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-750'
                       }`}
                     >
-                      <Star size={13} className={sharedTargetLink.isFavorite ? 'fill-amber-400 text-amber-500' : 'text-gray-400'} />
+                      <Star size={16} className={sharedTargetLink.isFavorite ? 'fill-amber-400 text-amber-500' : 'text-gray-400'} />
                       <span>{sharedTargetLink.isFavorite ? 'Favorito' : 'Favorito'}</span>
                     </button>
 
                     {/* Campo sugiriendo etiquetas */}
                     <div className="flex-1 relative">
-                      <Hash size={13} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-gray-400" />
+                      <Hash size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
                       <input 
                         type="text" 
                         value={sharedTargetLink.tags}
                         onChange={(e) => setSharedTargetLink(prev => prev ? ({ ...prev, tags: e.target.value }) : null)}
                         placeholder="Etiquetas (opcional)..."
-                        className="w-full pl-7 pr-3 py-1.5 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 rounded-xl text-xs text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 shadow-2xs"
+                        className="w-full pl-8 pr-3.5 py-2 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 rounded-xl text-sm text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 shadow-2xs"
                       />
                     </div>
                   </div>
 
                   {/* 7. Más abajo los botones de cancelar y guardar enlace */}
-                  <div className="pt-2 border-t border-gray-100 dark:border-gray-800 flex items-center justify-end gap-2">
+                  <div className="pt-3 border-t border-gray-100 dark:border-gray-800 flex items-center justify-end gap-2.5">
                     <button
                       type="button"
                       onClick={handleDismissSharedScreen}
-                      className="py-2 px-3.5 rounded-xl font-bold text-xs text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors cursor-pointer"
+                      className="py-2.5 px-4 rounded-xl font-bold text-sm sm:text-base text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors cursor-pointer"
                     >
                       Cancelar
                     </button>
@@ -4474,16 +4474,16 @@ export default function LinkNestApp() {
                       type="button"
                       disabled={isSavingSharedLink || !sharedTargetLink.url.trim()}
                       onClick={handleSaveSharedLink}
-                      className="py-2 px-5 rounded-xl font-bold text-xs bg-blue-600 hover:bg-blue-700 text-white shadow-sm transition-all flex items-center justify-center gap-1.5 cursor-pointer active:scale-[0.99] disabled:opacity-50"
+                      className="py-2.5 px-5 rounded-xl font-bold text-sm sm:text-base bg-blue-600 hover:bg-blue-700 text-white shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-[0.99] disabled:opacity-50"
                     >
                       {isSavingSharedLink ? (
                         <>
-                          <div className="w-3.5 h-3.5 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                          <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
                           <span>Guardando...</span>
                         </>
                       ) : (
                         <>
-                          <Check size={15} strokeWidth={2.5} />
+                          <Check size={17} strokeWidth={2.5} />
                           <span>Guardar enlace</span>
                         </>
                       )}

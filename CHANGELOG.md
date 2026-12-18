@@ -6,6 +6,16 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.0.0/
 
 ---
 
+## [1.2.6] - 2026-12-18
+
+### Mejorado
+- **Legibilidad y tamaño visual en toda la aplicación**:
+  - **Tarjetas de enlaces y categorías más amplias**: Aumento de tamaño de las tarjetas, miniaturas, íconos, paddings, títulos principales (`text-[15px] sm:text-base` con `line-clamp-2` en enlaces), URLs, badges de categoría/red social, notas y etiquetas.
+  - **Títulos y referencias principales más claros**: Incremento de tipografía en barra superior, menú lateral, pestañas (*Categorías / Favoritos*), barras de pegado rápido y búsqueda, encabezados de vistas y píldoras de subcategorías, además de mejorar el contraste del resumen superior de categorías y enlaces.
+  - **Ventanas de guardar enlace ampliadas**: Aumento integral de todo el texto, etiquetas de campos, entradas, listas de categorías/subcategorías con checkboxes, etiquetas y botones tanto en el modal *"Guardar Nuevo Enlace"* como en la pantalla de enlace compartido (*Web Share Target*).
+
+---
+
 ## [1.2.5] - 2026-11-09
 
 ### Mejorado
