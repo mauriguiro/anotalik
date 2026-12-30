@@ -88,28 +88,175 @@ const INITIAL_LINKS = [
   }
 ];
 
-const AVAILABLE_ICONS = [
-  // Trabajo, Oficina y Estudio
-  'Briefcase', 'GraduationCap', 'BookOpen', 'Book', 'FileText', 'Folder', 'FolderArchive', 'Archive',
-  'Clipboard', 'ClipboardList', 'Calendar', 'Clock', 'Laptop', 'Monitor', 'PenTool', 'Bookmark', 'Library', 'Award', 'Trophy',
-  'Target', 'Lightbulb', 'Rocket', 'Crown', 'Gem', 'Package', 'Box',
-  // Finanzas y Negocios
-  'Banknote', 'CreditCard', 'Wallet', 'Coins', 'DollarSign', 'TrendingUp', 'BarChart2', 'PieChart', 'ShoppingCart', 'ShoppingBag', 'Tag', 'Receipt', 'Store', 'Percent',
-  // Tecnología y Desarrollo
-  'Code', 'Terminal', 'Cpu', 'Database', 'Server', 'Globe', 'Wifi', 'Smartphone', 'Tablet', 'Tv', 'Headphones', 'Key', 'Shield', 'Lock', 'Settings', 'Sliders', 'Wrench', 'Hammer', 'Scissors', 'Printer', 'Share2', 'Send',
-  // Hogar, Personas y Comunicación
-  'Home', 'Heart', 'Smile', 'Users', 'User', 'Gift', 'Bell', 'Mail', 'Inbox', 'MessageSquare', 'Phone', 'MapPin', 'Compass', 'Navigation', 'Map',
+type IconCatalogItem = {
+  name: string;
+  label: string;
+  group: string;
+  keywords: string;
+};
+
+const ICON_CATALOG: IconCatalogItem[] = [
+  // Trabajo y Estudio
+  { name: 'Briefcase', label: 'Maletín', group: 'Trabajo y Estudio', keywords: 'trabajo oficina empleo negocio laboral' },
+  { name: 'GraduationCap', label: 'Estudio', group: 'Trabajo y Estudio', keywords: 'universidad facultad curso diploma carrera' },
+  { name: 'BookOpen', label: 'Libro abierto', group: 'Trabajo y Estudio', keywords: 'lectura estudiar apuntes curso' },
+  { name: 'Book', label: 'Libro', group: 'Trabajo y Estudio', keywords: 'biblioteca leer manual guia' },
+  { name: 'FileText', label: 'Documento', group: 'Trabajo y Estudio', keywords: 'archivo nota texto pdf contrato' },
+  { name: 'Folder', label: 'Carpeta', group: 'Trabajo y Estudio', keywords: 'archivos organizar directorio proyecto' },
+  { name: 'FolderArchive', label: 'Carpeta archivo', group: 'Trabajo y Estudio', keywords: 'respaldo backup guardar historial' },
+  { name: 'Archive', label: 'Archivo', group: 'Trabajo y Estudio', keywords: 'caja guardado historial documentos' },
+  { name: 'Clipboard', label: 'Portapapeles', group: 'Trabajo y Estudio', keywords: 'notas lista tareas registro' },
+  { name: 'ClipboardList', label: 'Lista tareas', group: 'Trabajo y Estudio', keywords: 'checklist pendientes control organizacion' },
+  { name: 'Calendar', label: 'Calendario', group: 'Trabajo y Estudio', keywords: 'fecha agenda turno evento cita' },
+  { name: 'Clock', label: 'Reloj', group: 'Trabajo y Estudio', keywords: 'hora tiempo recordatorio alarma' },
+  { name: 'Laptop', label: 'Notebook', group: 'Trabajo y Estudio', keywords: 'computadora pc portatil trabajo' },
+  { name: 'Monitor', label: 'Pantalla', group: 'Trabajo y Estudio', keywords: 'computadora escritorio pc monitor' },
+  { name: 'PenTool', label: 'Pluma diseño', group: 'Trabajo y Estudio', keywords: 'dibujo diseño grafico editar vector' },
+  { name: 'Bookmark', label: 'Marcador', group: 'Trabajo y Estudio', keywords: 'favorito guardar lectura pendiente' },
+  { name: 'Library', label: 'Biblioteca', group: 'Trabajo y Estudio', keywords: 'libros estudio coleccion archivo' },
+  { name: 'Award', label: 'Premio', group: 'Trabajo y Estudio', keywords: 'medalla logro certificado reconocimiento' },
+  { name: 'Trophy', label: 'Trofeo', group: 'Trabajo y Estudio', keywords: 'copa ganar logro campeonato' },
+  { name: 'Target', label: 'Objetivo', group: 'Trabajo y Estudio', keywords: 'meta foco blanco planificacion' },
+  { name: 'Lightbulb', label: 'Idea', group: 'Trabajo y Estudio', keywords: 'foco lampara creatividad tip inspiracion' },
+  { name: 'Rocket', label: 'Cohete', group: 'Trabajo y Estudio', keywords: 'proyecto lanzamiento startup emprendimiento' },
+  { name: 'Crown', label: 'Corona', group: 'Trabajo y Estudio', keywords: 'vip top premium rey favorito' },
+  { name: 'Gem', label: 'Diamante', group: 'Trabajo y Estudio', keywords: 'joya valioso especial destacado' },
+  { name: 'Package', label: 'Paquete', group: 'Trabajo y Estudio', keywords: 'envio caja pedido compras correo' },
+  { name: 'Box', label: 'Caja', group: 'Trabajo y Estudio', keywords: 'guardar almacen objeto inventario' },
+
+  // Finanzas y Compras
+  { name: 'Banknote', label: 'Billetes', group: 'Finanzas y Compras', keywords: 'dinero plata efectivo sueldo pago' },
+  { name: 'CreditCard', label: 'Tarjeta', group: 'Finanzas y Compras', keywords: 'pago banco credito debito compra' },
+  { name: 'Wallet', label: 'Billetera', group: 'Finanzas y Compras', keywords: 'dinero plata gastos cuentas finanzas' },
+  { name: 'Coins', label: 'Monedas', group: 'Finanzas y Compras', keywords: 'ahorro plata finanzas economia' },
+  { name: 'DollarSign', label: 'Dinero', group: 'Finanzas y Compras', keywords: 'pesos dolar precio plata presupuesto' },
+  { name: 'TrendingUp', label: 'Crecimiento', group: 'Finanzas y Compras', keywords: 'inversion bolsa finanzas grafico ventas' },
+  { name: 'BarChart2', label: 'Gráfico barras', group: 'Finanzas y Compras', keywords: 'estadisticas datos reporte metricas' },
+  { name: 'PieChart', label: 'Gráfico torta', group: 'Finanzas y Compras', keywords: 'porcentaje datos analisis presupuesto' },
+  { name: 'ShoppingCart', label: 'Carrito', group: 'Finanzas y Compras', keywords: 'compras supermercado tienda online' },
+  { name: 'ShoppingBag', label: 'Bolsa compras', group: 'Finanzas y Compras', keywords: 'ropa tienda compras regalo moda' },
+  { name: 'Tag', label: 'Etiqueta', group: 'Finanzas y Compras', keywords: 'precio oferta descuento marca producto' },
+  { name: 'Receipt', label: 'Recibo', group: 'Finanzas y Compras', keywords: 'factura ticket comprobante gasto impuesto' },
+  { name: 'Store', label: 'Tienda', group: 'Finanzas y Compras', keywords: 'local negocio comercio mercado' },
+  { name: 'Percent', label: 'Porcentaje', group: 'Finanzas y Compras', keywords: 'descuento oferta promo tasa interes' },
+
+  // Tecnología
+  { name: 'Code', label: 'Código', group: 'Tecnología', keywords: 'programacion desarrollo software web' },
+  { name: 'Terminal', label: 'Consola', group: 'Tecnología', keywords: 'comandos sistema dev programacion' },
+  { name: 'Cpu', label: 'Procesador', group: 'Tecnología', keywords: 'chip hardware pc tecnologia ia' },
+  { name: 'Database', label: 'Base datos', group: 'Tecnología', keywords: 'servidor datos almacenamiento nube' },
+  { name: 'Server', label: 'Servidor', group: 'Tecnología', keywords: 'nube hosting redes infraestructura' },
+  { name: 'Globe', label: 'Web / Mundo', group: 'Tecnología', keywords: 'internet sitio pagina global noticias' },
+  { name: 'Wifi', label: 'Wi-Fi', group: 'Tecnología', keywords: 'internet red conexion señal' },
+  { name: 'Smartphone', label: 'Celular', group: 'Tecnología', keywords: 'telefono movil app android iphone' },
+  { name: 'Tablet', label: 'Tablet', group: 'Tecnología', keywords: 'ipad pantalla dispositivo lectura' },
+  { name: 'Tv', label: 'Televisor', group: 'Tecnología', keywords: 'series peliculas streaming tele' },
+  { name: 'Headphones', label: 'Auriculares', group: 'Tecnología', keywords: 'audio musica podcast escuchar' },
+  { name: 'Key', label: 'Llave', group: 'Tecnología', keywords: 'clave acceso contraseña seguridad' },
+  { name: 'Shield', label: 'Escudo', group: 'Tecnología', keywords: 'seguridad proteccion privacidad antivirus' },
+  { name: 'Lock', label: 'Candado', group: 'Tecnología', keywords: 'privado seguro contraseña bloqueado' },
+  { name: 'Settings', label: 'Ajustes', group: 'Tecnología', keywords: 'configuracion engranaje opciones sistema' },
+  { name: 'Sliders', label: 'Controles', group: 'Tecnología', keywords: 'filtros ajustes ecualizador parametros' },
+  { name: 'Wrench', label: 'Llave fija', group: 'Tecnología', keywords: 'reparacion taller herramienta mecanica' },
+  { name: 'Hammer', label: 'Martillo', group: 'Tecnología', keywords: 'construccion arreglos obra bricolaje' },
+  { name: 'Scissors', label: 'Tijera', group: 'Tecnología', keywords: 'recorte manualidades peluqueria editar' },
+  { name: 'Printer', label: 'Impresora', group: 'Tecnología', keywords: 'imprimir papel oficina documento' },
+  { name: 'Share2', label: 'Compartir', group: 'Tecnología', keywords: 'redes enviar link social' },
+  { name: 'Send', label: 'Enviar', group: 'Tecnología', keywords: 'mensaje avion papel telegram correo' },
+
+  // Hogar y Personas
+  { name: 'Home', label: 'Casa', group: 'Hogar y Personas', keywords: 'hogar personal familia vivienda alquiler' },
+  { name: 'Heart', label: 'Corazón', group: 'Hogar y Personas', keywords: 'favorito amor salud pareja bienestar' },
+  { name: 'Smile', label: 'Sonrisa', group: 'Hogar y Personas', keywords: 'feliz personal humor animo ocio' },
+  { name: 'Users', label: 'Grupo', group: 'Hogar y Personas', keywords: 'personas familia equipo amigos comunidad' },
+  { name: 'User', label: 'Persona', group: 'Hogar y Personas', keywords: 'perfil contacto personal cuenta' },
+  { name: 'Gift', label: 'Regalo', group: 'Hogar y Personas', keywords: 'cumpleaños sorpresa compras obsequio' },
+  { name: 'Bell', label: 'Campana', group: 'Hogar y Personas', keywords: 'aviso alerta notificacion recordatorio' },
+  { name: 'Mail', label: 'Correo', group: 'Hogar y Personas', keywords: 'email mensaje carta contacto' },
+  { name: 'Inbox', label: 'Bandeja', group: 'Hogar y Personas', keywords: 'mensajes entrada pendientes correo' },
+  { name: 'MessageSquare', label: 'Chat', group: 'Hogar y Personas', keywords: 'mensaje comentarios foro whatsapp' },
+  { name: 'Phone', label: 'Teléfono', group: 'Hogar y Personas', keywords: 'llamada contacto numero celular' },
+  { name: 'MapPin', label: 'Ubicación', group: 'Hogar y Personas', keywords: 'lugar direccion mapa punto destino' },
+  { name: 'Compass', label: 'Brújula', group: 'Hogar y Personas', keywords: 'explorar orientacion viajes aventura' },
+  { name: 'Navigation', label: 'Flecha GPS', group: 'Hogar y Personas', keywords: 'ruta camino ir direccion mapa' },
+  { name: 'Map', label: 'Mapa', group: 'Hogar y Personas', keywords: 'lugares turismo rutas ubicacion' },
+
   // Transporte y Viajes
-  'Plane', 'Car', 'Bus', 'Train', 'Bike', 'Truck', 'Fuel', 'Luggage', 'Anchor', 'Navigation2',
+  { name: 'Plane', label: 'Avión', group: 'Transporte y Viajes', keywords: 'viaje vuelo vacaciones turismo aeropuerto' },
+  { name: 'Car', label: 'Auto', group: 'Transporte y Viajes', keywords: 'coche vehiculo mecanica manejo' },
+  { name: 'Bus', label: 'Colectivo', group: 'Transporte y Viajes', keywords: 'bus micro transporte viaje pasaje' },
+  { name: 'Train', label: 'Tren', group: 'Transporte y Viajes', keywords: 'subte ferrocarril transporte viaje' },
+  { name: 'Bike', label: 'Bicicleta', group: 'Transporte y Viajes', keywords: 'bici ciclismo deporte paseo' },
+  { name: 'Truck', label: 'Camión', group: 'Transporte y Viajes', keywords: 'envio flete mudanza carga logistica' },
+  { name: 'Fuel', label: 'Combustible', group: 'Transporte y Viajes', keywords: 'nafta estacion servicio auto gas' },
+  { name: 'Luggage', label: 'Valija', group: 'Transporte y Viajes', keywords: 'equipaje vacaciones viaje hotel' },
+  { name: 'Anchor', label: 'Ancla', group: 'Transporte y Viajes', keywords: 'barco mar nautica puerto crucero' },
+  { name: 'Navigation2', label: 'Rumbo', group: 'Transporte y Viajes', keywords: 'gps mapa destino direccion' },
+
   // Clima y Naturaleza
-  'Sun', 'Moon', 'Cloud', 'CloudRain', 'Umbrella', 'Wind', 'Thermometer', 'Trees', 'TreePine', 'Flower2', 'Leaf', 'Flame', 'Zap',
+  { name: 'Sun', label: 'Sol', group: 'Clima y Naturaleza', keywords: 'verano dia clima energia calor' },
+  { name: 'Moon', label: 'Luna', group: 'Clima y Naturaleza', keywords: 'noche descanso dormir calma' },
+  { name: 'Cloud', label: 'Nube', group: 'Clima y Naturaleza', keywords: 'clima almacenamiento online drive' },
+  { name: 'CloudRain', label: 'Lluvia', group: 'Clima y Naturaleza', keywords: 'clima pronostico agua tormenta' },
+  { name: 'Umbrella', label: 'Paraguas', group: 'Clima y Naturaleza', keywords: 'lluvia proteccion playa seguro' },
+  { name: 'Wind', label: 'Viento', group: 'Clima y Naturaleza', keywords: 'aire clima refrescar naturaleza' },
+  { name: 'Thermometer', label: 'Termómetro', group: 'Clima y Naturaleza', keywords: 'temperatura clima fiebre salud' },
+  { name: 'Trees', label: 'Bosque', group: 'Clima y Naturaleza', keywords: 'naturaleza parque arboles aire libre' },
+  { name: 'TreePine', label: 'Pino', group: 'Clima y Naturaleza', keywords: 'montaña camping navidad naturaleza' },
+  { name: 'Flower2', label: 'Flor', group: 'Clima y Naturaleza', keywords: 'jardin plantas decoracion primavera' },
+  { name: 'Leaf', label: 'Hoja', group: 'Clima y Naturaleza', keywords: 'ecologia plantas vegano natural' },
+  { name: 'Flame', label: 'Fuego', group: 'Clima y Naturaleza', keywords: 'calor asado tendencia popular cocina' },
+  { name: 'Zap', label: 'Rayo', group: 'Clima y Naturaleza', keywords: 'energia rapido electricidad luz' },
+
   // Entretenimiento y Arte
-  'Music', 'Mic', 'Film', 'Video', 'Camera', 'Image', 'Palette', 'Brush', 'Gamepad2', 'Dices', 'Sparkles', 'Star', 'Glasses', 'Eye',
+  { name: 'Music', label: 'Música', group: 'Entretenimiento y Arte', keywords: 'canciones spotify audio concierto' },
+  { name: 'Mic', label: 'Micrófono', group: 'Entretenimiento y Arte', keywords: 'podcast voz cantar grabar radio' },
+  { name: 'Film', label: 'Cine', group: 'Entretenimiento y Arte', keywords: 'peliculas series video netflix' },
+  { name: 'Video', label: 'Video', group: 'Entretenimiento y Arte', keywords: 'youtube tiktok grabacion clips' },
+  { name: 'Camera', label: 'Cámara', group: 'Entretenimiento y Arte', keywords: 'fotos fotografia recuerdo camara' },
+  { name: 'Image', label: 'Imagen', group: 'Entretenimiento y Arte', keywords: 'foto galeria diseño fondo' },
+  { name: 'Palette', label: 'Paleta arte', group: 'Entretenimiento y Arte', keywords: 'pintura diseño colores creatividad' },
+  { name: 'Brush', label: 'Pincel', group: 'Entretenimiento y Arte', keywords: 'arte dibujo pintura manualidades' },
+  { name: 'Gamepad2', label: 'Videojuegos', group: 'Entretenimiento y Arte', keywords: 'gaming consola jugar entretenimiento' },
+  { name: 'Dices', label: 'Dados', group: 'Entretenimiento y Arte', keywords: 'juegos mesa azar suerte diversion' },
+  { name: 'Sparkles', label: 'Destellos', group: 'Entretenimiento y Arte', keywords: 'magia destacado nuevo ia inspiracion' },
+  { name: 'Star', label: 'Estrella', group: 'Entretenimiento y Arte', keywords: 'favorito importante destacado top' },
+  { name: 'Glasses', label: 'Lentes', group: 'Entretenimiento y Arte', keywords: 'lectura moda vista optica' },
+  { name: 'Eye', label: 'Ojo', group: 'Entretenimiento y Arte', keywords: 'ver mirar revisar visual seguimiento' },
+
   // Comida y Bebidas
-  'Coffee', 'Utensils', 'Pizza', 'Beer', 'Wine', 'Cake', 'Apple',
+  { name: 'Coffee', label: 'Café', group: 'Comida y Bebidas', keywords: 'desayuno merienda cafeteria bebida' },
+  { name: 'Utensils', label: 'Cubiertos', group: 'Comida y Bebidas', keywords: 'comida recetas cocina restaurante almuerzo cena' },
+  { name: 'Pizza', label: 'Pizza', group: 'Comida y Bebidas', keywords: 'comida rapida cena delivery salidas' },
+  { name: 'Beer', label: 'Cerveza', group: 'Comida y Bebidas', keywords: 'bebida bar salida amigos' },
+  { name: 'Wine', label: 'Vino', group: 'Comida y Bebidas', keywords: 'copa bebida cena bodega' },
+  { name: 'Cake', label: 'Torta', group: 'Comida y Bebidas', keywords: 'postre cumpleaños pasteleria dulce' },
+  { name: 'Apple', label: 'Manzana', group: 'Comida y Bebidas', keywords: 'fruta dieta comida sana nutricion' },
+
   // Salud y Deporte
-  'Activity', 'Dumbbell', 'Stethoscope', 'Pill', 'Footprints', 'Flag', 'Link'
+  { name: 'Activity', label: 'Pulso / Salud', group: 'Salud y Deporte', keywords: 'ritmo actividad fisica monitor salud' },
+  { name: 'Dumbbell', label: 'Pesas', group: 'Salud y Deporte', keywords: 'gimnasio gym entrenamiento fitness ejercicio' },
+  { name: 'Stethoscope', label: 'Médico', group: 'Salud y Deporte', keywords: 'doctor salud consulta clinica turno' },
+  { name: 'Pill', label: 'Medicamento', group: 'Salud y Deporte', keywords: 'remedio farmacia pastilla salud' },
+  { name: 'Footprints', label: 'Pasos', group: 'Salud y Deporte', keywords: 'caminar correr trekking ejercicio' },
+  { name: 'Flag', label: 'Bandera', group: 'Salud y Deporte', keywords: 'meta carrera pais importante objetivo' },
+  { name: 'Link', label: 'Enlace', group: 'Salud y Deporte', keywords: 'url web link acceso general' }
 ];
+
+const AVAILABLE_ICONS = ICON_CATALOG.map(item => item.name);
+
+const ICON_GROUPS = ['Todos', ...Array.from(new Set(ICON_CATALOG.map(item => item.group)))];
+
+const ICON_BY_NAME: Record<string, IconCatalogItem> = Object.fromEntries(
+  ICON_CATALOG.map(item => [item.name, item])
+);
+
+const normalizeText = (value: string) =>
+  value
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .trim();
 
 const AVAILABLE_COLORS = [
   '#ef4444', '#f97316', '#f59e0b', '#eab308', '#84cc16', 
@@ -211,6 +358,7 @@ export default function LinkNestApp() {
   const [isManageCatsModalOpen, setIsManageCatsModalOpen] = useState(false);
   const [editingCategoryId, setEditingCategoryId] = useState<string | null>(null);
   const [catIconSearch, setCatIconSearch] = useState('');
+  const [catIconGroup, setCatIconGroup] = useState<string>('Todos');
 
   // Modal Link Edit State
   const [isLinkModalOpen, setIsLinkModalOpen] = useState(false);
@@ -629,6 +777,7 @@ export default function LinkNestApp() {
     setModalParentId(parentId);
     setNewCatName('');
     setCatIconSearch('');
+    setCatIconGroup('Todos');
     setNewCatColor(AVAILABLE_COLORS[Math.floor(Math.random() * AVAILABLE_COLORS.length)]);
     setNewCatIcon(AVAILABLE_ICONS[Math.floor(Math.random() * AVAILABLE_ICONS.length)]);
     setIsCatModalOpen(true);
@@ -639,6 +788,7 @@ export default function LinkNestApp() {
     setModalParentId(cat.parentId);
     setNewCatName(cat.name);
     setCatIconSearch('');
+    setCatIconGroup('Todos');
     setNewCatColor(cat.color);
     setNewCatIcon(cat.iconName);
     setIsCatModalOpen(true);
@@ -3496,8 +3646,8 @@ export default function LinkNestApp() {
         const canBeSubcategory = availableParentCats.length > 0 && !editingHasChildren;
 
         return (
-        <div className="fixed inset-0 bg-black/60 z-[120] flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-gray-800 rounded-xl shadow-xl w-full max-w-md overflow-hidden flex flex-col max-h-full border border-gray-200 dark:border-gray-700">
+        <div className="fixed inset-0 bg-black/60 z-[120] flex items-center justify-center p-3 sm:p-4">
+          <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-2xl w-full max-w-lg overflow-hidden flex flex-col max-h-[92vh] border border-gray-200 dark:border-gray-700">
             <div className="p-4 border-b border-gray-100 dark:border-gray-700 flex justify-between items-center">
               <h2 className="font-semibold text-gray-800 dark:text-white">
                 {editingCategoryId
@@ -3605,63 +3755,169 @@ export default function LinkNestApp() {
               </div>
 
               <div>
-                <div className="flex justify-between items-center mb-2">
-                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">
-                    Ícono ({AVAILABLE_ICONS.length} opciones)
-                  </label>
-                  <div className="flex items-center gap-1.5 text-xs text-gray-500 dark:text-gray-400">
-                    <span>Elegido:</span>
-                    <span 
-                      style={{ color: newCatColor, backgroundColor: `${newCatColor}20` }}
-                      className="px-2 py-0.5 rounded-md flex items-center gap-1 font-semibold text-xs"
-                    >
-                      <DynamicIcon name={newCatIcon} size={13} /> {newCatIcon}
-                    </span>
-                  </div>
-                </div>
+                {(() => {
+                  const selectedIconMeta = ICON_BY_NAME[newCatIcon] || {
+                    name: newCatIcon,
+                    label: newCatIcon,
+                    group: 'General',
+                    keywords: ''
+                  };
+                  const normalizedQuery = normalizeText(catIconSearch);
+                  const filteredIcons = ICON_CATALOG.filter(item => {
+                    const matchesGroup = normalizedQuery
+                      ? true
+                      : catIconGroup === 'Todos' || item.group === catIconGroup;
+                    if (!matchesGroup) return false;
+                    if (!normalizedQuery) return true;
+                    const haystack = normalizeText(`${item.label} ${item.group} ${item.keywords} ${item.name}`);
+                    return haystack.includes(normalizedQuery);
+                  });
 
-                {/* Buscador de íconos */}
-                <div className="relative mb-2.5">
-                  <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 text-gray-400" size={14} />
-                  <input 
-                    type="text" 
-                    value={catIconSearch}
-                    onChange={e => setCatIconSearch(e.target.value)}
-                    placeholder="Buscar ícono por nombre..."
-                    className="w-full pl-8 pr-3 py-1.5 text-xs bg-gray-50 dark:bg-gray-700/60 border border-gray-200 dark:border-gray-600 rounded-lg outline-none focus:ring-2 focus:ring-blue-500 text-gray-900 dark:text-white"
-                  />
-                  {catIconSearch && (
-                    <button 
-                      type="button"
-                      onClick={() => setCatIconSearch('')}
-                      className="absolute right-2 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"
-                    >
-                      <X size={12} />
-                    </button>
-                  )}
-                </div>
+                  const groupedSections = !normalizedQuery && catIconGroup === 'Todos'
+                    ? ICON_GROUPS.filter(g => g !== 'Todos').map(groupName => ({
+                        groupName,
+                        items: filteredIcons.filter(i => i.group === groupName)
+                      })).filter(section => section.items.length > 0)
+                    : [{ groupName: '', items: filteredIcons }];
 
-                {/* Grilla de íconos con scroll amplio */}
-                <div className="grid grid-cols-6 sm:grid-cols-8 gap-2 max-h-56 overflow-y-auto p-1.5 border border-gray-200 dark:border-gray-700 rounded-xl bg-gray-50/50 dark:bg-gray-900/20">
-                  {AVAILABLE_ICONS
-                    .filter(iconName => iconName.toLowerCase().includes(catIconSearch.toLowerCase().trim()))
-                    .map(iconName => (
-                      <button
-                        key={iconName}
-                        type="button"
-                        onClick={() => setNewCatIcon(iconName)}
-                        title={iconName}
-                        className={`aspect-square rounded-lg flex items-center justify-center border transition-all cursor-pointer ${
-                          newCatIcon === iconName 
-                            ? 'bg-white dark:bg-gray-800 border-blue-500 shadow-xs scale-105 ring-2 ring-blue-500/20' 
-                            : 'border-transparent hover:bg-white dark:hover:bg-gray-800 hover:border-gray-200 dark:border-gray-600'
-                        }`}
-                        style={{ color: newCatIcon === iconName ? newCatColor : '#9ca3af' }}
-                      >
-                        <DynamicIcon name={iconName} size={20} />
-                      </button>
-                    ))}
-                </div>
+                  return (
+                    <>
+                      <div className="flex justify-between items-center mb-2">
+                        <label className="block text-sm font-semibold text-gray-700 dark:text-gray-300">
+                          Ícono ({filteredIcons.length} {filteredIcons.length === 1 ? 'opción' : 'opciones'})
+                        </label>
+                      </div>
+
+                      {/* Vista previa ampliada del ícono elegido */}
+                      <div className="mb-3 p-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50/80 dark:bg-gray-900/40 flex items-center gap-3.5">
+                        <div
+                          style={{
+                            color: newCatColor,
+                            backgroundColor: `${newCatColor}18`,
+                            borderColor: `${newCatColor}45`
+                          }}
+                          className="w-14 h-14 rounded-2xl border flex items-center justify-center shrink-0 shadow-2xs transition-all"
+                        >
+                          <DynamicIcon name={newCatIcon} size={32} />
+                        </div>
+                        <div className="min-w-0 flex-1">
+                          <span className="text-[11px] font-semibold uppercase tracking-wider text-gray-400 dark:text-gray-500 block">
+                            Vista previa del ícono
+                          </span>
+                          <p className="text-base font-bold text-gray-900 dark:text-white truncate">
+                            {selectedIconMeta.label}
+                            {newCatName.trim() && (
+                              <span className="text-sm font-medium text-gray-500 dark:text-gray-400">
+                                {' '}· {newCatName.trim()}
+                              </span>
+                            )}
+                          </p>
+                          <span className="inline-block mt-1 px-2 py-0.5 text-[11px] font-semibold rounded-md bg-gray-200/70 dark:bg-gray-700 text-gray-700 dark:text-gray-200">
+                            {selectedIconMeta.group}
+                          </span>
+                        </div>
+                      </div>
+
+                      {/* Buscador de íconos en español */}
+                      <div className="relative mb-2.5">
+                        <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" size={15} />
+                        <input
+                          type="text"
+                          value={catIconSearch}
+                          onChange={e => setCatIconSearch(e.target.value)}
+                          placeholder="Buscar en español (ej. comida, dinero, viaje, auto, música)..."
+                          className="w-full pl-9 pr-8 py-2 text-sm bg-gray-50 dark:bg-gray-700/60 border border-gray-200 dark:border-gray-600 rounded-xl outline-none focus:ring-2 focus:ring-blue-500 text-gray-900 dark:text-white placeholder-gray-400"
+                        />
+                        {catIconSearch && (
+                          <button
+                            type="button"
+                            onClick={() => setCatIconSearch('')}
+                            className="absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 p-0.5"
+                            title="Limpiar búsqueda"
+                          >
+                            <X size={14} />
+                          </button>
+                        )}
+                      </div>
+
+                      {/* Pestañas de grupos temáticos */}
+                      {!normalizedQuery && (
+                        <div className="flex gap-1.5 overflow-x-auto pb-2 mb-2">
+                          {ICON_GROUPS.map(group => {
+                            const isActiveGroup = catIconGroup === group;
+                            return (
+                              <button
+                                key={group}
+                                type="button"
+                                onClick={() => setCatIconGroup(group)}
+                                className={`px-2.5 py-1 rounded-lg text-xs font-semibold whitespace-nowrap border transition-colors cursor-pointer shrink-0 ${
+                                  isActiveGroup
+                                    ? 'bg-blue-600 border-blue-600 text-white shadow-2xs'
+                                    : 'bg-gray-100 dark:bg-gray-700/70 border-gray-200 dark:border-gray-600 text-gray-700 dark:text-gray-200 hover:bg-gray-200/80 dark:hover:bg-gray-700'
+                                }`}
+                              >
+                                {group}
+                              </button>
+                            );
+                          })}
+                        </div>
+                      )}
+
+                      {/* Grilla más grande con nombre en español debajo de cada ícono */}
+                      <div className="max-h-72 overflow-y-auto p-2 border border-gray-200 dark:border-gray-700 rounded-xl bg-gray-50/50 dark:bg-gray-900/20 space-y-3">
+                        {filteredIcons.length === 0 ? (
+                          <div className="py-8 text-center text-sm text-gray-500 dark:text-gray-400">
+                            No se encontraron íconos para &ldquo;{catIconSearch}&rdquo;.
+                          </div>
+                        ) : (
+                          groupedSections.map((section, idx) => (
+                            <div key={section.groupName || idx}>
+                              {section.groupName && (
+                                <p className="text-[11px] font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400 px-1 mb-1.5">
+                                  {section.groupName}
+                                </p>
+                              )}
+                              <div className="grid grid-cols-3 sm:grid-cols-4 gap-2">
+                                {section.items.map(item => {
+                                  const isSelected = newCatIcon === item.name;
+                                  return (
+                                    <button
+                                      key={item.name}
+                                      type="button"
+                                      onClick={() => setNewCatIcon(item.name)}
+                                      title={`${item.label} (${item.group})`}
+                                      className={`rounded-xl px-1.5 py-2.5 flex flex-col items-center justify-center gap-1.5 border transition-all cursor-pointer ${
+                                        isSelected
+                                          ? 'bg-white dark:bg-gray-800 border-blue-500 shadow-xs ring-2 ring-blue-500/25'
+                                          : 'bg-white/60 dark:bg-gray-800/50 border-gray-200/70 dark:border-gray-700/70 hover:bg-white dark:hover:bg-gray-800 hover:border-gray-300 dark:hover:border-gray-500'
+                                      }`}
+                                    >
+                                      <div
+                                        style={{ color: isSelected ? newCatColor : undefined }}
+                                        className={isSelected ? 'scale-110 transition-transform' : 'text-gray-700 dark:text-gray-200'}
+                                      >
+                                        <DynamicIcon name={item.name} size={26} />
+                                      </div>
+                                      <span
+                                        className={`text-[11px] leading-tight text-center line-clamp-2 font-semibold ${
+                                          isSelected
+                                            ? 'text-blue-700 dark:text-blue-300'
+                                            : 'text-gray-700 dark:text-gray-300'
+                                        }`}
+                                      >
+                                        {item.label}
+                                      </span>
+                                    </button>
+                                  );
+                                })}
+                              </div>
+                            </div>
+                          ))
+                        )}
+                      </div>
+                    </>
+                  );
+                })()}
               </div>
             </div>
             

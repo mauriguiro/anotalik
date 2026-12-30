@@ -6,6 +6,16 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.0.0/
 
 ---
 
+## [1.2.8] - 2026-12-30
+
+### Mejorado
+- **Selector visual de íconos en español al crear o editar categorías y subcategorías**:
+  - **Vista previa ampliada**: Recuadro destacado superior con el ícono seleccionado en gran tamaño (`32px`), su color elegido, su nombre en español, su grupo temático y el nombre de la categoría en vivo.
+  - **Grilla más grande y legible**: Tarjetas amplias (`3–4` columnas) con íconos de `26px`, mayor contraste y el **nombre en español debajo de cada ícono** para identificarlos de un vistazo.
+  - **Grupos temáticos y buscador en español**: Pestañas rápidas por temática (*Trabajo y Estudio*, *Finanzas y Compras*, *Tecnología*, *Hogar y Personas*, *Transporte y Viajes*, *Clima y Naturaleza*, *Entretenimiento y Arte*, *Comida y Bebidas*, *Salud y Deporte*) y búsqueda tolerante a tildes con palabras clave en español (ej. *"comida"*, *"dinero"*, *"viaje"*, *"auto"*, *"música"*).
+
+---
+
 ## [1.2.7] - 2026-12-30
 
 ### Corregido
