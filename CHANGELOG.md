@@ -6,6 +6,25 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.0.0/
 
 ---
 
+## [1.2.7] - 2026-12-30
+
+### Corregido
+- **Menú de tres puntitos en categorías de la barra lateral**:
+  - Se eliminó el recorte (`overflow-hidden`) del contenedor de **Categorías** y se ajustó el apilamiento (`z-index`) para que las opciones de la última categoría y subcategorías siempre se muestren por delante de *Reporte*, *Usuario* y *Salir*.
+  - Se agregó apertura inteligente hacia arriba cuando no hay espacio suficiente debajo en la pantalla.
+
+### Agregado
+- **Creación ágil de categorías y subcategorías en toda la app**:
+  - Selector de tipo (**Categoría principal** / **Subcategoría**) y elección de categoría padre directamente dentro del modal de crear/editar categoría, con selección automática del elemento recién creado al guardar un enlace y soporte de tecla `Enter`.
+  - Botones **`+ Nueva categoría`** y **`+ Subcategoría`** en la pantalla principal y **`+ Subcategoría`** dentro de cada categoría abierta.
+  - Acceso rápido **`+`** en cada categoría de la barra lateral para añadir subcategorías en un toque.
+  - Botones **`+ Nueva`**, **`+ Subcategoría`** y accesos **`+ Sub`** por categoría tanto en el modal *"Guardar Nuevo Enlace"* como en la pantalla de enlace compartido (*Web Share Target*).
+- **Protección contra salida accidental con el botón Atrás del sistema**:
+  - Al presionar **Atrás** en la pantalla principal aparece una ventana flotante (*"Vuelve atrás otra vez para salir"*) durante 3 segundos; un segundo toque confirma la salida y evita cerrar la app por error.
+  - Si hay modales, barra lateral, búsquedas, subcategorías, categorías o pestañas abiertas, el botón **Atrás** cierra o retrocede al nivel anterior antes de pedir confirmación de salida.
+
+---
+
 ## [1.2.6] - 2026-12-18
 
 ### Mejorado

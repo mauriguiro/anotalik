@@ -138,6 +138,7 @@ export default function LinkNestApp() {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const [isSidebarCatOpen, setIsSidebarCatOpen] = useState(false);
   const [activeSidebarDropdown, setActiveSidebarDropdown] = useState<string | null>(null);
+  const [sidebarDropdownDirection, setSidebarDropdownDirection] = useState<'down' | 'up'>('down');
   const [expandedCategories, setExpandedCategories] = useState<Record<string, boolean>>({});
   const [mainTab, setMainTab] = useState<'categories' | 'favorites' | 'report'>('categories');
   const [selectedReportCats, setSelectedReportCats] = useState<string[]>([]);
@@ -154,6 +155,31 @@ export default function LinkNestApp() {
 
   // Logout Confirmation State
   const [isLogoutModalOpen, setIsLogoutModalOpen] = useState(false);
+
+  // Protección del botón "Atrás" del sistema (doble toque para salir desde pantalla principal)
+  const [showExitToast, setShowExitToast] = useState(false);
+  const exitPromptActiveRef = useRef(false);
+  const exitToastTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const activatedGuardPushedRef = useRef(false);
+  const backNavStateRef = useRef({
+    isCatModalOpen: false,
+    isRenameLinkModalOpen: false,
+    isMoveLinkModalOpen: false,
+    isManageCatsModalOpen: false,
+    isLinkModalOpen: false,
+    isCatSelectorOpen: false,
+    isUserModalOpen: false,
+    isHelpModalOpen: false,
+    isLogoutModalOpen: false,
+    hasSharedTargetLink: false,
+    activeLinkDropdown: null as string | null,
+    activeSidebarDropdown: null as string | null,
+    isSidebarOpen: false,
+    searchQuery: '',
+    selectedSubCategory: null as string | null,
+    activeCategory: null as string | null,
+    mainTab: 'categories' as 'categories' | 'favorites' | 'report',
+  });
   
   const [searchQuery, setSearchQuery] = useState('');
 
@@ -364,7 +390,7 @@ export default function LinkNestApp() {
         try {
           sessionStorage.setItem('anotalink_pending_share', JSON.stringify(sharedPayload));
         } catch {}
-        window.history.replaceState({}, document.title, window.location.pathname);
+        window.history.replaceState(window.history.state || {}, document.title, window.location.pathname);
       }
     };
 
@@ -399,6 +425,193 @@ export default function LinkNestApp() {
     }
   }, [user, sharedTargetLink]);
 
+  // Mantener referencia actualizada del estado de navegación para el botón "Atrás" del sistema
+  useEffect(() => {
+    backNavStateRef.current = {
+      isCatModalOpen,
+      isRenameLinkModalOpen,
+      isMoveLinkModalOpen,
+      isManageCatsModalOpen,
+      isLinkModalOpen,
+      isCatSelectorOpen,
+      isUserModalOpen,
+      isHelpModalOpen,
+      isLogoutModalOpen,
+      hasSharedTargetLink: !!sharedTargetLink,
+      activeLinkDropdown,
+      activeSidebarDropdown,
+      isSidebarOpen,
+      searchQuery,
+      selectedSubCategory,
+      activeCategory,
+      mainTab,
+    };
+  }, [
+    isCatModalOpen,
+    isRenameLinkModalOpen,
+    isMoveLinkModalOpen,
+    isManageCatsModalOpen,
+    isLinkModalOpen,
+    isCatSelectorOpen,
+    isUserModalOpen,
+    isHelpModalOpen,
+    isLogoutModalOpen,
+    sharedTargetLink,
+    activeLinkDropdown,
+    activeSidebarDropdown,
+    isSidebarOpen,
+    searchQuery,
+    selectedSubCategory,
+    activeCategory,
+    mainTab,
+  ]);
+
+  // Evitar salida accidental con el botón "Atrás" del sistema (confirmación flotante en pantalla principal)
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+
+    const armGuard = (level: 1 | 2) => {
+      try {
+        window.history.pushState({ anotalinkGuard: true, level }, '', window.location.href);
+      } catch {}
+    };
+
+    const cancelExitPromptAndRearm = () => {
+      if (exitToastTimerRef.current) {
+        clearTimeout(exitToastTimerRef.current);
+        exitToastTimerRef.current = null;
+      }
+      if (exitPromptActiveRef.current) {
+        exitPromptActiveRef.current = false;
+        setShowExitToast(false);
+        armGuard(2);
+      }
+    };
+
+    if (!window.history.state?.anotalinkGuard) {
+      armGuard(1);
+    }
+
+    const handleUserInteraction = () => {
+      if (!activatedGuardPushedRef.current) {
+        activatedGuardPushedRef.current = true;
+        armGuard(2);
+        return;
+      }
+      if (exitPromptActiveRef.current) {
+        cancelExitPromptAndRearm();
+      }
+    };
+
+    const handlePopState = () => {
+      const s = backNavStateRef.current;
+
+      // Si el aviso flotante ya está visible, el segundo toque de "Atrás" sale de la app
+      if (exitPromptActiveRef.current) {
+        if (exitToastTimerRef.current) {
+          clearTimeout(exitToastTimerRef.current);
+          exitToastTimerRef.current = null;
+        }
+        exitPromptActiveRef.current = false;
+        setShowExitToast(false);
+        window.history.back();
+        return;
+      }
+
+      // Cerrar primero modales, menús o subvistas abiertas antes de pedir confirmación de salida
+      let handledInsideApp = false;
+      if (s.isCatModalOpen) {
+        setIsCatModalOpen(false);
+        handledInsideApp = true;
+      } else if (s.isRenameLinkModalOpen) {
+        setIsRenameLinkModalOpen(false);
+        handledInsideApp = true;
+      } else if (s.isMoveLinkModalOpen) {
+        setIsMoveLinkModalOpen(false);
+        handledInsideApp = true;
+      } else if (s.isManageCatsModalOpen) {
+        setIsManageCatsModalOpen(false);
+        handledInsideApp = true;
+      } else if (s.isCatSelectorOpen) {
+        setIsCatSelectorOpen(false);
+        handledInsideApp = true;
+      } else if (s.isLinkModalOpen) {
+        setIsLinkModalOpen(false);
+        handledInsideApp = true;
+      } else if (s.isUserModalOpen) {
+        setIsUserModalOpen(false);
+        handledInsideApp = true;
+      } else if (s.isHelpModalOpen) {
+        setIsHelpModalOpen(false);
+        handledInsideApp = true;
+      } else if (s.isLogoutModalOpen) {
+        setIsLogoutModalOpen(false);
+        handledInsideApp = true;
+      } else if (s.hasSharedTargetLink) {
+        setSharedTargetLink(null);
+        setSharedLinkSavedSuccess(false);
+        try {
+          sessionStorage.removeItem('anotalink_pending_share');
+        } catch {}
+        handledInsideApp = true;
+      } else if (s.activeLinkDropdown) {
+        setActiveLinkDropdown(null);
+        handledInsideApp = true;
+      } else if (s.activeSidebarDropdown) {
+        setActiveSidebarDropdown(null);
+        handledInsideApp = true;
+      } else if (s.isSidebarOpen) {
+        setIsSidebarOpen(false);
+        handledInsideApp = true;
+      } else if (s.searchQuery.trim() !== '') {
+        setSearchQuery('');
+        handledInsideApp = true;
+      } else if (s.selectedSubCategory !== null) {
+        setSelectedSubCategory(null);
+        handledInsideApp = true;
+      } else if (s.activeCategory !== null) {
+        setActiveCategory(null);
+        handledInsideApp = true;
+      } else if (s.mainTab !== 'categories') {
+        setMainTab('categories');
+        handledInsideApp = true;
+      }
+
+      if (handledInsideApp) {
+        armGuard(2);
+        return;
+      }
+
+      // En pantalla principal: mostrar ventana flotante de confirmación de salida
+      exitPromptActiveRef.current = true;
+      setShowExitToast(true);
+
+      if (exitToastTimerRef.current) {
+        clearTimeout(exitToastTimerRef.current);
+      }
+      exitToastTimerRef.current = setTimeout(() => {
+        exitPromptActiveRef.current = false;
+        setShowExitToast(false);
+        exitToastTimerRef.current = null;
+        armGuard(2);
+      }, 3000);
+    };
+
+    window.addEventListener('popstate', handlePopState);
+    window.addEventListener('pointerdown', handleUserInteraction, { passive: true });
+    window.addEventListener('keydown', handleUserInteraction, { passive: true });
+
+    return () => {
+      window.removeEventListener('popstate', handlePopState);
+      window.removeEventListener('pointerdown', handleUserInteraction);
+      window.removeEventListener('keydown', handleUserInteraction);
+      if (exitToastTimerRef.current) {
+        clearTimeout(exitToastTimerRef.current);
+        exitToastTimerRef.current = null;
+      }
+    };
+  }, []);
+
   const toggleExpand = (id: string, e: React.MouseEvent) => {
     e.stopPropagation();
     setExpandedCategories(prev => ({ ...prev, [id]: !prev[id] }));
@@ -411,6 +624,7 @@ export default function LinkNestApp() {
 
   const openAddCategoryModal = (parentId: string | null = null, e?: React.MouseEvent) => {
     if (e) e.stopPropagation();
+    setActiveSidebarDropdown(null);
     setEditingCategoryId(null);
     setModalParentId(parentId);
     setNewCatName('');
@@ -917,6 +1131,13 @@ export default function LinkNestApp() {
       setCategories([...categories, { id: docRef.id, ...newCatData }]);
       if (modalParentId) {
         setExpandedCategories(prev => ({ ...prev, [modalParentId]: true }));
+      }
+      if (isLinkModalOpen) {
+        setEditLinkCat(docRef.id);
+        setIsCatSelectorOpen(false);
+        if (modalParentId) {
+          setModalExpandedCats(prev => ({ ...prev, [modalParentId]: true }));
+        }
       }
       if (sharedTargetLink) {
         setSharedTargetLink(prev => prev ? ({ ...prev, categoryId: docRef.id }) : null);
@@ -1529,6 +1750,27 @@ export default function LinkNestApp() {
     );
   };
 
+  const toggleSidebarDropdown = (
+    id: string,
+    e: React.MouseEvent<HTMLButtonElement>,
+    estimatedHeight = 150
+  ) => {
+    e.stopPropagation();
+    if (activeSidebarDropdown === id) {
+      setActiveSidebarDropdown(null);
+      return;
+    }
+    if (typeof window !== 'undefined') {
+      const rect = e.currentTarget.getBoundingClientRect();
+      const spaceBelow = window.innerHeight - rect.bottom;
+      const shouldOpenUp = spaceBelow < estimatedHeight && rect.top > spaceBelow;
+      setSidebarDropdownDirection(shouldOpenUp ? 'up' : 'down');
+    } else {
+      setSidebarDropdownDirection('down');
+    }
+    setActiveSidebarDropdown(id);
+  };
+
   const renderSidebarCategoriesMenu = () => {
     const rootCats = categories
       .filter(c => c.parentId === null)
@@ -1604,6 +1846,16 @@ export default function LinkNestApp() {
                 </button>
 
                 <div className="flex items-center gap-0.5">
+                  {/* Acceso rápido para agregar subcategoría */}
+                  <button
+                    type="button"
+                    onClick={(e) => openAddCategoryModal(cat.id, e)}
+                    className="p-1 text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 rounded-md hover:bg-blue-50 dark:hover:bg-blue-900/30 transition-colors"
+                    title={`Agregar subcategoría en ${cat.name}`}
+                  >
+                    <Plus size={13} />
+                  </button>
+
                   {/* Desplegable chevron */}
                   {subCats.length > 0 && (
                     <button
@@ -1620,10 +1872,7 @@ export default function LinkNestApp() {
                   <div className="relative">
                     <button
                       type="button"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        setActiveSidebarDropdown(activeSidebarDropdown === cat.id ? null : cat.id);
-                      }}
+                      onClick={(e) => toggleSidebarDropdown(cat.id, e, 150)}
                       className="p-1 text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 rounded-md hover:bg-gray-200/60 dark:hover:bg-gray-700 transition-colors"
                       title="Opciones"
                     >
@@ -1636,7 +1885,7 @@ export default function LinkNestApp() {
                           className="fixed inset-0 z-40" 
                           onClick={() => setActiveSidebarDropdown(null)} 
                         />
-                        <div className="absolute right-0 top-full mt-1 w-44 bg-white dark:bg-gray-800 rounded-xl shadow-xl border border-gray-100 dark:border-gray-700 py-1.5 z-50 text-xs">
+                        <div className={`absolute right-0 ${sidebarDropdownDirection === 'up' ? 'bottom-full mb-1' : 'top-full mt-1'} w-44 bg-white dark:bg-gray-800 rounded-xl shadow-xl border border-gray-100 dark:border-gray-700 py-1.5 z-50 text-xs`}>
                           <button
                             type="button"
                             onClick={() => {
@@ -1711,10 +1960,7 @@ export default function LinkNestApp() {
                         <div className="relative">
                           <button
                             type="button"
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              setActiveSidebarDropdown(activeSidebarDropdown === sub.id ? null : sub.id);
-                            }}
+                            onClick={(e) => toggleSidebarDropdown(sub.id, e, 110)}
                             className="p-0.5 text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 rounded-md hover:bg-gray-200/60 dark:hover:bg-gray-700 transition-colors"
                             title="Opciones"
                           >
@@ -1727,7 +1973,7 @@ export default function LinkNestApp() {
                                 className="fixed inset-0 z-40" 
                                 onClick={() => setActiveSidebarDropdown(null)} 
                               />
-                              <div className="absolute right-0 top-full mt-1 w-44 bg-white dark:bg-gray-800 rounded-xl shadow-xl border border-gray-100 dark:border-gray-700 py-1.5 z-50 text-xs">
+                              <div className={`absolute right-0 ${sidebarDropdownDirection === 'up' ? 'bottom-full mb-1' : 'top-full mt-1'} w-44 bg-white dark:bg-gray-800 rounded-xl shadow-xl border border-gray-100 dark:border-gray-700 py-1.5 z-50 text-xs`}>
                                 <button
                                   type="button"
                                   onClick={() => {
@@ -2053,11 +2299,16 @@ export default function LinkNestApp() {
         <div className="p-3 flex-1 overflow-y-auto space-y-2.5">
           
           {/* 1. OPCIÓN: CATEGORÍAS */}
-          <div className="rounded-2xl border border-gray-200/80 dark:border-gray-800 bg-gray-50/50 dark:bg-gray-800/30 overflow-hidden transition-all">
+          <div className={`relative rounded-2xl border border-gray-200/80 dark:border-gray-800 bg-gray-50/50 dark:bg-gray-800/30 transition-all ${activeSidebarDropdown ? 'z-30' : ''}`}>
             <button
               type="button"
-              onClick={() => setIsSidebarCatOpen(prev => !prev)}
-              className="w-full flex items-center justify-between p-3.5 text-left font-bold text-[15px] text-gray-800 dark:text-gray-100 hover:bg-gray-100/70 dark:hover:bg-gray-800/80 transition-colors"
+              onClick={() => {
+                setIsSidebarCatOpen(prev => {
+                  if (prev) setActiveSidebarDropdown(null);
+                  return !prev;
+                });
+              }}
+              className={`w-full flex items-center justify-between p-3.5 text-left font-bold text-[15px] text-gray-800 dark:text-gray-100 hover:bg-gray-100/70 dark:hover:bg-gray-800/80 transition-colors ${isSidebarCatOpen ? 'rounded-t-2xl' : 'rounded-2xl'}`}
             >
               <div className="flex items-center gap-2.5">
                 <div className="p-2 bg-blue-100 text-blue-600 dark:bg-blue-900/40 dark:text-blue-300 rounded-xl">
@@ -2077,7 +2328,7 @@ export default function LinkNestApp() {
 
             {/* Despliegue de Categorías y Subcategorías sin enlaces */}
             {isSidebarCatOpen && (
-              <div className="p-2 pt-0 border-t border-gray-100 dark:border-gray-800 bg-white dark:bg-gray-900/40">
+              <div className="p-2 pt-0 border-t border-gray-100 dark:border-gray-800 bg-white dark:bg-gray-900/40 rounded-b-2xl">
                 {/* Botón rápido para agregar categoría raíz */}
                 <div className="flex items-center justify-between py-2 px-1 mb-1 border-b border-gray-100 dark:border-gray-800/80">
                   <span className="text-xs font-semibold text-gray-400 uppercase tracking-wider">
@@ -2913,27 +3164,48 @@ export default function LinkNestApp() {
                             </h2>
                           </div>
 
-                          <button
-                            type="button"
-                            onClick={() => {
-                              setActiveCategory(null);
-                              setSelectedSubCategory(null);
-                            }}
-                            className="px-4 py-2 text-sm font-semibold text-gray-700 dark:text-gray-200 hover:text-gray-900 dark:hover:text-white bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 rounded-xl transition-all flex items-center gap-1.5 cursor-pointer border border-gray-200/80 dark:border-gray-750 shrink-0 shadow-2xs hover:shadow-xs active:scale-[0.98]"
-                          >
-                            <LucideIcons.ArrowLeft size={16} /> 
-                            <span>Volver</span>
-                          </button>
+                          <div className="flex items-center gap-2 shrink-0">
+                            <button
+                              type="button"
+                              onClick={() => openAddCategoryModal(activeCategory)}
+                              className="px-3 py-2 text-sm font-semibold text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-900/30 hover:bg-blue-100 dark:hover:bg-blue-900/50 rounded-xl transition-all flex items-center gap-1.5 cursor-pointer border border-blue-200/80 dark:border-blue-800/70 shrink-0 shadow-2xs active:scale-[0.98]"
+                              title="Agregar subcategoría"
+                            >
+                              <Plus size={16} strokeWidth={2.5} />
+                              <span className="hidden sm:inline">Subcategoría</span>
+                              <span className="sm:hidden">Sub</span>
+                            </button>
+
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setActiveCategory(null);
+                                setSelectedSubCategory(null);
+                              }}
+                              className="px-4 py-2 text-sm font-semibold text-gray-700 dark:text-gray-200 hover:text-gray-900 dark:hover:text-white bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 rounded-xl transition-all flex items-center gap-1.5 cursor-pointer border border-gray-200/80 dark:border-gray-750 shrink-0 shadow-2xs hover:shadow-xs active:scale-[0.98]"
+                            >
+                              <LucideIcons.ArrowLeft size={16} /> 
+                              <span>Volver</span>
+                            </button>
+                          </div>
                         </div>
 
                         {/* DESPLIEGUE ELEGANTE Y PROLIJO DE SUBCATEGORÍAS */}
                         {subCats.length > 0 && (
                           <div className="bg-white/80 dark:bg-gray-800/80 backdrop-blur-md rounded-2xl border border-gray-200/80 dark:border-gray-700/80 p-4 sm:p-5 shadow-2xs space-y-3.5">
-                            <div className="flex items-center justify-between">
+                            <div className="flex items-center justify-between gap-2">
                               <span className="text-sm font-bold text-gray-600 dark:text-gray-300 uppercase tracking-wider flex items-center gap-2">
                                 <Folder size={16} className="text-blue-500" />
                                 Subcategorías
                               </span>
+                              <button
+                                type="button"
+                                onClick={() => openAddCategoryModal(activeCategory)}
+                                className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-900/30 hover:bg-blue-100 dark:hover:bg-blue-900/50 rounded-lg border border-blue-200/80 dark:border-blue-800/70 transition-colors cursor-pointer"
+                              >
+                                <Plus size={13} strokeWidth={2.5} />
+                                <span>Nueva subcategoría</span>
+                              </button>
                             </div>
 
                             {/* Píldoras / Botones de Subcategorías Elegantes y Ordenadas Alfabéticamente */}
@@ -3056,10 +3328,35 @@ export default function LinkNestApp() {
               ) : (
                 /* PANTALLA DE INICIO: TODAS LAS CATEGORÍAS */
                 <div>
-                  <div className="mb-4">
+                  <div className="mb-4 flex items-center justify-between gap-2.5 flex-wrap">
                     <p className="text-sm font-semibold text-gray-600 dark:text-gray-200 tracking-wide">
                       {categories.filter(c => c.parentId === null).length} categorías principales • {links.length} enlaces guardados
                     </p>
+                    <div className="flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => openAddCategoryModal(null)}
+                        className="inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-bold text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-900/30 hover:bg-blue-100 dark:hover:bg-blue-900/50 rounded-xl border border-blue-200 dark:border-blue-800/80 transition-all cursor-pointer shadow-2xs active:scale-[0.98]"
+                      >
+                        <Plus size={15} strokeWidth={2.5} />
+                        <span>Nueva categoría</span>
+                      </button>
+                      {categories.some(c => c.parentId === null) && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            const firstRoot = [...categories]
+                              .filter(c => c.parentId === null)
+                              .sort((a, b) => a.name.localeCompare(b.name, 'es', { sensitivity: 'base' }))[0];
+                            openAddCategoryModal(firstRoot?.id ?? null);
+                          }}
+                          className="inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-bold text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-900/30 hover:bg-indigo-100 dark:hover:bg-indigo-900/50 rounded-xl border border-indigo-200 dark:border-indigo-800/80 transition-all cursor-pointer shadow-2xs active:scale-[0.98]"
+                        >
+                          <Plus size={15} strokeWidth={2.5} />
+                          <span>Subcategoría</span>
+                        </button>
+                      )}
+                    </div>
                   </div>
 
                   {categories.filter(c => c.parentId === null).length === 0 ? (
@@ -3191,12 +3488,21 @@ export default function LinkNestApp() {
       )}
 
       {/* Modal Agregar Categoría */}
-      {isCatModalOpen && (
-        <div className="fixed inset-0 bg-black/60 z-[100] flex items-center justify-center p-4">
+      {isCatModalOpen && (() => {
+        const availableParentCats = [...categories]
+          .filter(c => c.parentId === null && c.id !== editingCategoryId)
+          .sort((a, b) => a.name.localeCompare(b.name, 'es', { sensitivity: 'base' }));
+        const editingHasChildren = editingCategoryId ? categories.some(c => c.parentId === editingCategoryId) : false;
+        const canBeSubcategory = availableParentCats.length > 0 && !editingHasChildren;
+
+        return (
+        <div className="fixed inset-0 bg-black/60 z-[120] flex items-center justify-center p-4">
           <div className="bg-white dark:bg-gray-800 rounded-xl shadow-xl w-full max-w-md overflow-hidden flex flex-col max-h-full border border-gray-200 dark:border-gray-700">
             <div className="p-4 border-b border-gray-100 dark:border-gray-700 flex justify-between items-center">
               <h2 className="font-semibold text-gray-800 dark:text-white">
-                {editingCategoryId ? 'Editar Categoría' : (modalParentId ? 'Agregar Subcategoría' : 'Nueva Categoría')}
+                {editingCategoryId
+                  ? (modalParentId ? 'Editar Subcategoría' : 'Editar Categoría')
+                  : (modalParentId ? 'Nueva Subcategoría' : 'Nueva Categoría')}
               </h2>
               <button onClick={() => setIsCatModalOpen(false)} className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 p-1">
                 <X size={20} />
@@ -3204,13 +3510,81 @@ export default function LinkNestApp() {
             </div>
             
             <div className="p-4 overflow-y-auto">
+              {/* Tipo: Categoría principal o Subcategoría */}
+              <div className="mb-4">
+                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5">Tipo</label>
+                <div className="grid grid-cols-2 gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setModalParentId(null)}
+                    className={`px-3 py-2 rounded-lg text-sm font-semibold border transition-all cursor-pointer ${
+                      modalParentId === null
+                        ? 'bg-blue-50 dark:bg-blue-900/40 border-blue-500 text-blue-700 dark:text-blue-300 shadow-2xs'
+                        : 'bg-gray-50 dark:bg-gray-700/50 border-gray-200 dark:border-gray-600 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700'
+                    }`}
+                  >
+                    Categoría principal
+                  </button>
+                  <button
+                    type="button"
+                    disabled={!canBeSubcategory}
+                    onClick={() => {
+                      if (!modalParentId && availableParentCats.length > 0) {
+                        setModalParentId(availableParentCats[0].id);
+                      }
+                    }}
+                    title={!availableParentCats.length ? 'Primero crea una categoría principal' : editingHasChildren ? 'No se puede convertir en subcategoría porque ya contiene subcategorías' : 'Crear dentro de una categoría principal'}
+                    className={`px-3 py-2 rounded-lg text-sm font-semibold border transition-all ${
+                      modalParentId !== null
+                        ? 'bg-blue-50 dark:bg-blue-900/40 border-blue-500 text-blue-700 dark:text-blue-300 shadow-2xs cursor-pointer'
+                        : canBeSubcategory
+                          ? 'bg-gray-50 dark:bg-gray-700/50 border-gray-200 dark:border-gray-600 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 cursor-pointer'
+                          : 'bg-gray-100 dark:bg-gray-800 border-gray-200 dark:border-gray-700 text-gray-400 dark:text-gray-500 cursor-not-allowed opacity-60'
+                    }`}
+                  >
+                    Subcategoría
+                  </button>
+                </div>
+
+                {modalParentId !== null && availableParentCats.length > 0 && (
+                  <div className="mt-2.5">
+                    <label className="block text-xs font-semibold text-gray-600 dark:text-gray-400 mb-1">
+                      Dentro de la categoría:
+                    </label>
+                    <select
+                      value={modalParentId}
+                      onChange={e => setModalParentId(e.target.value)}
+                      className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white rounded-lg text-sm font-medium focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    >
+                      {availableParentCats.map(parent => (
+                        <option key={parent.id} value={parent.id}>
+                          {parent.name}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                )}
+
+                {editingHasChildren && (
+                  <p className="mt-1.5 text-xs text-gray-500 dark:text-gray-400">
+                    Esta categoría contiene subcategorías, por lo que debe mantenerse como categoría principal.
+                  </p>
+                )}
+              </div>
+
               <div className="mb-4">
                 <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Nombre</label>
                 <input 
                   type="text" 
                   value={newCatName}
                   onChange={e => setNewCatName(e.target.value)}
-                  placeholder="Ej. Viajes, Recetas, Trabajo..."
+                  onKeyDown={e => {
+                    if (e.key === 'Enter' && newCatName.trim()) {
+                      e.preventDefault();
+                      saveCategory();
+                    }
+                  }}
+                  placeholder={modalParentId ? 'Ej. Europa, Pastas, Pendientes...' : 'Ej. Viajes, Recetas, Trabajo...'}
                   className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
                   autoFocus
                 />
@@ -3308,7 +3682,8 @@ export default function LinkNestApp() {
             </div>
           </div>
         </div>
-      )}
+        );
+      })()}
 
       {/* Modal Mover Enlace */}
       {isMoveLinkModalOpen && (
@@ -3589,9 +3964,39 @@ export default function LinkNestApp() {
 
               {/* Categoría con selector visual */}
               <div className="relative">
-                <label className="block text-sm font-bold uppercase tracking-wide text-gray-700 dark:text-gray-300 mb-1.5">
-                  Categoría <span className="text-red-500">*</span>
-                </label>
+                <div className="flex items-center justify-between gap-2 mb-1.5 flex-wrap">
+                  <label className="block text-sm font-bold uppercase tracking-wide text-gray-700 dark:text-gray-300">
+                    Categoría <span className="text-red-500">*</span>
+                  </label>
+                  <div className="flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => openAddCategoryModal(null)}
+                      className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-900/30 hover:bg-blue-100 dark:hover:bg-blue-900/50 rounded-lg border border-blue-200 dark:border-blue-800 transition-colors cursor-pointer"
+                    >
+                      <Plus size={13} strokeWidth={2.5} />
+                      <span>Nueva</span>
+                    </button>
+                    {categories.some(c => c.parentId === null) && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const selectedObj = categories.find(c => c.id === editLinkCat);
+                          const defaultParentId = selectedObj
+                            ? (selectedObj.parentId ?? selectedObj.id)
+                            : [...categories]
+                                .filter(c => c.parentId === null)
+                                .sort((a, b) => a.name.localeCompare(b.name, 'es', { sensitivity: 'base' }))[0]?.id ?? null;
+                          openAddCategoryModal(defaultParentId);
+                        }}
+                        className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-900/30 hover:bg-indigo-100 dark:hover:bg-indigo-900/50 rounded-lg border border-indigo-200 dark:border-indigo-800 transition-colors cursor-pointer"
+                      >
+                        <Plus size={13} strokeWidth={2.5} />
+                        <span>Subcategoría</span>
+                      </button>
+                    )}
+                  </div>
+                </div>
                 
                 {/* Botón selector de categoría */}
                 <button
@@ -3642,14 +4047,20 @@ export default function LinkNestApp() {
                 {/* Desplegable de Categorías */}
                 {isCatSelectorOpen && (
                   <div className="absolute z-50 left-0 right-0 mt-1.5 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl shadow-2xl max-h-64 overflow-y-auto divide-y divide-gray-100 dark:divide-gray-700/60 animate-in fade-in duration-100">
-                    {categories.filter(c => c.parentId === null).map(cat => {
-                      const hasChildren = categories.some(c => c.parentId === cat.id);
+                    {[...categories]
+                      .filter(c => c.parentId === null)
+                      .sort((a, b) => a.name.localeCompare(b.name, 'es', { sensitivity: 'base' }))
+                      .map(cat => {
+                      const subCats = categories
+                        .filter(c => c.parentId === cat.id)
+                        .sort((a, b) => a.name.localeCompare(b.name, 'es', { sensitivity: 'base' }));
+                      const hasChildren = subCats.length > 0;
                       const isExpanded = modalExpandedCats[cat.id];
                       const isSelected = editLinkCat === cat.id;
                       return (
                         <div key={cat.id} className="p-1.5">
                           <div 
-                            className={`flex items-center justify-between px-3 py-2.5 rounded-lg text-base cursor-pointer transition-colors ${
+                            className={`flex items-center justify-between gap-2 px-3 py-2.5 rounded-lg text-base cursor-pointer transition-colors ${
                               isSelected 
                                 ? 'bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 font-semibold' 
                                 : 'text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700/60'
@@ -3663,26 +4074,37 @@ export default function LinkNestApp() {
                               }
                             }}
                           >
-                            <div className="flex items-center gap-2.5">
+                            <div className="flex items-center gap-2.5 min-w-0">
                               <div 
                                 style={{ backgroundColor: `${cat.color}20`, color: cat.color }}
                                 className="w-7 h-7 rounded-md flex items-center justify-center shrink-0"
                               >
                                 <DynamicIcon name={cat.iconName} size={15} />
                               </div>
-                              <span>{cat.name}</span>
+                              <span className="truncate">{cat.name}</span>
                             </div>
-                            {hasChildren ? (
-                              <button 
+                            <div className="flex items-center gap-1 shrink-0">
+                              <button
                                 type="button"
-                                onClick={(e) => toggleModalExpand(cat.id, e)} 
-                                className="p-1 hover:bg-gray-200 dark:hover:bg-gray-600 rounded text-gray-400"
+                                onClick={(e) => openAddCategoryModal(cat.id, e)}
+                                className="inline-flex items-center gap-0.5 px-2 py-1 text-xs font-semibold text-blue-600 dark:text-blue-400 hover:bg-blue-100 dark:hover:bg-blue-900/40 rounded-md transition-colors cursor-pointer"
+                                title={`Agregar subcategoría en ${cat.name}`}
                               >
-                                <ChevronDown size={16} className={`transition-transform ${isExpanded ? 'rotate-180' : ''}`} />
+                                <Plus size={12} strokeWidth={2.5} />
+                                <span>Sub</span>
                               </button>
-                            ) : isSelected && (
-                              <Check size={18} className="text-blue-600 dark:text-blue-400" />
-                            )}
+                              {hasChildren ? (
+                                <button 
+                                  type="button"
+                                  onClick={(e) => toggleModalExpand(cat.id, e)} 
+                                  className="p-1 hover:bg-gray-200 dark:hover:bg-gray-600 rounded text-gray-400"
+                                >
+                                  <ChevronDown size={16} className={`transition-transform ${isExpanded ? 'rotate-180' : ''}`} />
+                                </button>
+                              ) : isSelected && (
+                                <Check size={18} className="text-blue-600 dark:text-blue-400" />
+                              )}
+                            </div>
                           </div>
                           
                           {/* Subcategorías */}
@@ -3700,7 +4122,7 @@ export default function LinkNestApp() {
                                 <span>↳ Guardar en categoría principal "{cat.name}"</span>
                                 {isSelected && <Check size={15} className="text-blue-600" />}
                               </div>
-                              {categories.filter(c => c.parentId === cat.id).map(sub => {
+                              {subCats.map(sub => {
                                 const isSubSelected = editLinkCat === sub.id;
                                 return (
                                   <div 
@@ -3725,11 +4147,29 @@ export default function LinkNestApp() {
                                   </div>
                                 );
                               })}
+                              <button
+                                type="button"
+                                onClick={(e) => openAddCategoryModal(cat.id, e)}
+                                className="w-full text-left flex items-center gap-1.5 px-3 py-2 rounded-md text-xs font-bold text-blue-600 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-900/30 transition-colors cursor-pointer"
+                              >
+                                <Plus size={13} strokeWidth={2.5} />
+                                <span>Nueva subcategoría en "{cat.name}"</span>
+                              </button>
                             </div>
                           )}
                         </div>
                       );
                     })}
+                    <div className="p-1.5 bg-gray-50/70 dark:bg-gray-900/40">
+                      <button
+                        type="button"
+                        onClick={(e) => openAddCategoryModal(null, e)}
+                        className="w-full flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-sm font-bold text-blue-600 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-900/30 transition-colors cursor-pointer"
+                      >
+                        <Plus size={15} strokeWidth={2.5} />
+                        <span>Crear nueva categoría o subcategoría</span>
+                      </button>
+                    </div>
                   </div>
                 )}
               </div>
@@ -4277,19 +4717,39 @@ export default function LinkNestApp() {
                     />
                   </div>
 
-                  {/* 4. Título 'Categoría' y botón 'Nueva' en la misma línea */}
-                  <div className="flex items-center justify-between pt-1">
+                  {/* 4. Título 'Categoría' y botones '+ Nueva' / '+ Subcategoría' en la misma línea */}
+                  <div className="flex items-center justify-between gap-2 pt-1 flex-wrap">
                     <span className="text-sm sm:text-base font-bold text-gray-700 dark:text-gray-300">
                       Categoría
                     </span>
-                    <button
-                      type="button"
-                      onClick={() => openAddCategoryModal(null)}
-                      className="inline-flex items-center gap-1 px-3 py-1 text-sm font-bold text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-900/30 hover:bg-blue-100 dark:hover:bg-blue-900/50 rounded-lg transition-colors cursor-pointer border border-blue-200 dark:border-blue-800"
-                    >
-                      <Plus size={14} strokeWidth={2.5} />
-                      <span>Nueva</span>
-                    </button>
+                    <div className="flex items-center gap-1.5">
+                      <button
+                        type="button"
+                        onClick={() => openAddCategoryModal(null)}
+                        className="inline-flex items-center gap-1 px-2.5 py-1 text-xs sm:text-sm font-bold text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-900/30 hover:bg-blue-100 dark:hover:bg-blue-900/50 rounded-lg transition-colors cursor-pointer border border-blue-200 dark:border-blue-800"
+                      >
+                        <Plus size={14} strokeWidth={2.5} />
+                        <span>Nueva</span>
+                      </button>
+                      {categories.some(c => c.parentId === null) && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            const selectedObj = categories.find(c => c.id === sharedTargetLink.categoryId);
+                            const defaultParentId = selectedObj
+                              ? (selectedObj.parentId ?? selectedObj.id)
+                              : [...categories]
+                                  .filter(c => c.parentId === null)
+                                  .sort((a, b) => a.name.localeCompare(b.name, 'es', { sensitivity: 'base' }))[0]?.id ?? null;
+                            openAddCategoryModal(defaultParentId);
+                          }}
+                          className="inline-flex items-center gap-1 px-2.5 py-1 text-xs sm:text-sm font-bold text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-900/30 hover:bg-indigo-100 dark:hover:bg-indigo-900/50 rounded-lg transition-colors cursor-pointer border border-indigo-200 dark:border-indigo-800"
+                        >
+                          <Plus size={14} strokeWidth={2.5} />
+                          <span>Subcategoría</span>
+                        </button>
+                      )}
+                    </div>
                   </div>
 
                   {/* 5. Categorías ordenadas alfabéticamente en forma de pestañas de una sola línea con nombre y color, checkbox, y flechita hacia abajo para desplegar subcategorías con checkbox */}
@@ -4367,20 +4827,31 @@ export default function LinkNestApp() {
                                 <span className="truncate">{cat.name}</span>
                               </div>
 
-                              {/* Flechita hacia abajo para desplegar subcategorías */}
-                              {hasChildren && (
+                              {/* Acceso rápido '+ Sub' y flechita para desplegar subcategorías */}
+                              <div className="flex items-center gap-1 shrink-0">
                                 <button
                                   type="button"
-                                  onClick={(e) => {
-                                    e.stopPropagation();
-                                    setSharedCategoryExpanded(prev => ({ ...prev, [cat.id]: !prev[cat.id] }));
-                                  }}
-                                  className="p-1 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 rounded transition-colors"
-                                  title={isExpanded ? "Ocultar subcategorías" : "Ver subcategorías"}
+                                  onClick={(e) => openAddCategoryModal(cat.id, e)}
+                                  className="inline-flex items-center gap-0.5 px-2 py-1 text-xs font-bold text-blue-600 dark:text-blue-400 hover:bg-blue-100 dark:hover:bg-blue-900/40 rounded-md transition-colors cursor-pointer"
+                                  title={`Agregar subcategoría en ${cat.name}`}
                                 >
-                                  <ChevronDown size={18} className={`transition-transform duration-200 ${isExpanded ? 'rotate-180' : ''}`} />
+                                  <Plus size={12} strokeWidth={2.5} />
+                                  <span>Sub</span>
                                 </button>
-                              )}
+                                {hasChildren && (
+                                  <button
+                                    type="button"
+                                    onClick={(e) => {
+                                      e.stopPropagation();
+                                      setSharedCategoryExpanded(prev => ({ ...prev, [cat.id]: !prev[cat.id] }));
+                                    }}
+                                    className="p-1 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 rounded transition-colors"
+                                    title={isExpanded ? "Ocultar subcategorías" : "Ver subcategorías"}
+                                  >
+                                    <ChevronDown size={18} className={`transition-transform duration-200 ${isExpanded ? 'rotate-180' : ''}`} />
+                                  </button>
+                                )}
+                              </div>
                             </div>
 
                             {/* Subcategorías con subnivel y sus propios checkbox */}
@@ -4425,6 +4896,14 @@ export default function LinkNestApp() {
                                     </div>
                                   );
                                 })}
+                                <button
+                                  type="button"
+                                  onClick={(e) => openAddCategoryModal(cat.id, e)}
+                                  className="w-full text-left flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-bold text-blue-600 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-900/30 transition-colors cursor-pointer"
+                                >
+                                  <Plus size={13} strokeWidth={2.5} />
+                                  <span>Agregar subcategoría en "{cat.name}"</span>
+                                </button>
                               </div>
                             )}
                           </div>
@@ -4491,6 +4970,29 @@ export default function LinkNestApp() {
                   </div>
                 </>
               )}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Ventana flotante: confirmación de salida al presionar atrás en la pantalla principal */}
+      {showExitToast && (
+        <div
+          role="status"
+          aria-live="polite"
+          className="fixed bottom-6 left-1/2 -translate-x-1/2 z-[150] w-[calc(100%-2rem)] max-w-sm pointer-events-none animate-in fade-in slide-in-from-bottom-4 duration-200"
+        >
+          <div className="bg-gray-900/95 dark:bg-gray-800/95 text-white border border-gray-700/80 dark:border-gray-600/80 backdrop-blur-md rounded-2xl shadow-2xl px-4 py-3.5 flex items-center gap-3">
+            <div className="w-9 h-9 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center shrink-0">
+              <LucideIcons.ArrowLeft size={18} strokeWidth={2.5} />
+            </div>
+            <div className="min-w-0">
+              <p className="text-sm font-bold leading-snug text-white">
+                Vuelve atrás otra vez para salir
+              </p>
+              <p className="text-xs text-gray-300 leading-snug mt-0.5">
+                Presiona atrás nuevamente si quieres cerrar AnotaLink.
+              </p>
             </div>
           </div>
         </div>
